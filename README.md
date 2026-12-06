@@ -1,8 +1,12 @@
+<p align="left">
+  <img src="docs/icons/s7-edge-turbo.svg" width="56" height="56" alt="S7 Edge Turbo">
+</p>
+
 # S7 Edge Turbo & Pack de 45 Juegos
 
 Herramientas ADB, optimizador nativo (`S7 Edge Turbo v2.0`) y catálogo de 45 juegos gratuitos y sin anuncios verificados exclusivamente para **Samsung Galaxy S7 Edge (`SM-G935F`, Exynos 8890, Android 8.0 / API 26, ARM64)**.
 
-Catálogo web en GitHub Pages: **https://mylnzon58.github.io/s7-edge-turbo/**
+Catálogo interactivo en GitHub Pages: **https://mylnzon58.github.io/s7-edge-turbo/**
 
 ## Compatibilidad
 
@@ -77,17 +81,74 @@ Para compilar el APK desde cero (requiere JDK 17 y Android SDK build-tools):
 
 ## Pack de 45 juegos incluidos
 
-Todos provienen de compilaciones oficiales de F-Droid y F-Droid Archive verificadas para `minSdk <= 26` y `arm64-v8a` (~1.15 GB en total). Ninguno incluye rastreadores ni anuncios invasivos.
+Compilaciones oficiales de F-Droid y F-Droid Archive verificadas para `minSdk <= 26` y `arm64-v8a` (~1.15 GB en total). En **Luanti (Minetest)**, entra a *Contenido > Explorar contenido en línea* e instala **VoxeLibre** para el modo completo tipo Minecraft.
 
-| Categoría | Cantidad | Ejemplos incluidos |
-| :--- | :---: | :--- |
-| Educativos (lectura, matemática, dibujo) | 9 | GCompris (150+ actividades en español), Tux Math, Learn Math, Find Words, Tux Paint |
-| Construcción (tipo Minecraft y física) | 4 | Luanti (Minetest + VoxeLibre), Principia, Mindustry, Play Maker |
-| Modernos y 3D | 15 | SuperTuxKart, jSlide2, FaFa Runner, Plutonic, Shattered Pixel Dungeon, Echo Tiles |
-| Clásicos y Puzzles | 17 | Pixel Wheels, Pekka Kana 2, Vector Pinball, Breakout 71, Bubble Night, Bagatur Chess, Chogan |
+### Educativos (9)
 
-El listado completo con versión, peso y enlace directo a cada APK está en [`docs/games.json`](docs/games.json) y en la página de GitHub Pages.
+| Logo | Juego | Descripción | Peso | Descarga |
+| :---: | :--- | :--- | :---: | :---: |
+| <img src="docs/icons/com.inspiredandroid.braincup.png" width="32" height="32" alt="Braincup"> | **Braincup** | Desafíos cortos de atención, memoria y agilidad numérica. | 11.4 MB | [APK](https://f-droid.org/repo/com.inspiredandroid.braincup_164.apk) |
+| <img src="docs/icons/com.sidhant.findwords.png" width="32" height="32" alt="Find Words"> | **Find Words** | Sopa de letras sin anuncios para practicar vocabulario y lectura. | 7.7 MB | [APK](https://f-droid.org/repo/com.sidhant.findwords_22.apk) |
+| <img src="docs/icons/net.gcompris.full.png" width="32" height="32" alt="GCompris"> | **GCompris** | Más de 150 actividades en español: lectura, sílabas, sumas, restas, reloj y lógica. | 66.0 MB | [APK](https://f-droid.org/archive/net.gcompris.full_40301.apk) |
+| <img src="docs/icons/com.sidhant.learnmath.png" width="32" height="32" alt="Learn Math"> | **Learn Math** | Práctica rápida de sumas, restas y cálculo mental por niveles. | 8.0 MB | [APK](https://f-droid.org/repo/com.sidhant.learnmath_62.apk) |
+| <img src="docs/icons/eu.quelltext.memory.png" width="32" height="32" alt="Learning Memory"> | **Learning Memory** | Juego de memoria visual con letras, números y pares. | 2.9 MB | [APK](https://f-droid.org/repo/eu.quelltext.memory_7.apk) |
+| <img src="docs/icons/com.helddertierwelt.mentalmath.png" width="32" height="32" alt="Mental Math"> | **Mental Math** | Ejercicios de cálculo mental individual o en modo duelo para dos. | 5.5 MB | [APK](https://f-droid.org/repo/com.helddertierwelt.mentalmath_31.apk) |
+| <img src="docs/icons/com.quaap.primary.png" width="32" height="32" alt="Primary"> | **Primary** | Práctica escolar básica de números, letras y memoria. | 2.1 MB | [APK](https://f-droid.org/repo/com.quaap.primary_33.apk) |
+| <img src="docs/icons/org.afrikalan.tuxmath.png" width="32" height="32" alt="Tux Math"> | **Tux Math** | Arcade de cálculo mental: resuelve sumas y restas antes de que caigan los meteoros. | 19.8 MB | [APK](https://f-droid.org/repo/org.afrikalan.tuxmath_4.apk) |
+| <img src="docs/icons/org.tuxpaint.png" width="32" height="32" alt="Tux Paint"> | **Tux Paint** | Estudio de dibujo infantil con pinceles, sellos y efectos de sonido. | 146.2 MB | [APK](https://f-droid.org/repo/org.tuxpaint_9350.apk) |
 
-## Privacidad y alcance
+### Construcción (4)
 
-Este repositorio no almacena respaldos de dispositivos, claves de firma ni datos de usuario. Las descargas de juegos apuntan directamente a los servidores oficiales de F-Droid.
+| Logo | Juego | Descripción | Peso | Descarga |
+| :---: | :--- | :--- | :---: | :---: |
+| <img src="docs/icons/net.minetest.minetest.png" width="32" height="32" alt="Luanti (Minetest)"> | **Luanti (Minetest)** | Mundo abierto 3D de bloques tipo Minecraft. Instala VoxeLibre desde su menú interno. | 41.5 MB | [APK](https://f-droid.org/repo/net.minetest.minetest_5180001.apk) |
+| <img src="docs/icons/io.anuke.mindustry.png" width="32" height="32" alt="Mindustry"> | **Mindustry** | Construcción de fábricas, recursos y defensa de base. | 74.6 MB | [APK](https://f-droid.org/repo/io.anuke.mindustry_1116.apk) |
+| <img src="docs/icons/nodomain.playmaker.png" width="32" height="32" alt="Play Maker"> | **Play Maker** | Editor y juego de plataformas para diseñar niveles propios. | 42.7 MB | [APK](https://f-droid.org/repo/nodomain.playmaker_23.apk) |
+| <img src="docs/icons/com.bithack.principia.png" width="32" height="32" alt="Principia"> | **Principia** | Sandbox de física para armar autos, robots, puentes y circuitos. | 28.7 MB | [APK](https://f-droid.org/repo/com.bithack.principia_46.apk) |
+
+### Modernos y 3D (15)
+
+| Logo | Juego | Descripción | Peso | Descarga |
+| :---: | :--- | :--- | :---: | :---: |
+| <img src="docs/icons/io.github.divverent.aaaaxy.png" width="32" height="32" alt="AAAAXY"> | **AAAAXY** | Plataformas no lineal con rompecabezas de espacios imposibles. | 46.0 MB | [APK](https://f-droid.org/repo/io.github.divverent.aaaaxy_108300344.apk) |
+| <img src="docs/icons/com.github.m374lx.alexvsbus.png" width="32" height="32" alt="Alex vs Bus"> | **Alex vs Bus** | Carrera de plataformas 2D contrarreloj. | 2.0 MB | [APK](https://f-droid.org/repo/com.github.m374lx.alexvsbus_5.apk) |
+| <img src="docs/icons/ch.logixisland.anuto.png" width="32" height="32" alt="Anuto TD"> | **Anuto TD** | Defensa de torres limpia y directa. | 6.0 MB | [APK](https://f-droid.org/repo/ch.logixisland.anuto_34.apk) |
+| <img src="docs/icons/com.ranger.blastoff.png" width="32" height="32" alt="BlastOff"> | **BlastOff** | Runner espacial de estilo vectorial. | 56.1 MB | [APK](https://f-droid.org/repo/com.ranger.blastoff_100016.apk) |
+| <img src="docs/icons/org.xolatgames.dima.defense.png" width="32" height="32" alt="Dima Defense"> | **Dima Defense** | Defensa de torres por oleadas. | 12.0 MB | [APK](https://f-droid.org/repo/org.xolatgames.dima.defense_20.apk) |
+| <img src="docs/icons/com.sidhant.echotiles.png" width="32" height="32" alt="Echo Tiles"> | **Echo Tiles** | Juego rítmico estilo piano tiles sin anuncios. | 15.0 MB | [APK](https://f-droid.org/repo/com.sidhant.echotiles_22.apk) |
+| <img src="docs/icons/com.yepgoryo.EggReturnsHome.png" width="32" height="32" alt="Egg Returns Home"> | **Egg Returns Home** | Plataformas 2D accesible y directo. | 82.9 MB | [APK](https://f-droid.org/repo/com.yepgoryo.EggReturnsHome_1.apk) |
+| <img src="docs/icons/com.chenyifaer.fafarunner.png" width="32" height="32" alt="FaFa Runner"> | **FaFa Runner** | Runner continuo de reflejos con gráficos coloridos. | 34.6 MB | [APK](https://f-droid.org/repo/com.chenyifaer.fafarunner_397.apk) |
+| <img src="docs/icons/com.gravityplay.png" width="32" height="32" alt="Gravity Force"> | **Gravity Force** | Experimentación con órbitas y asteroides en el espacio. | 6.6 MB | [APK](https://f-droid.org/repo/com.gravityplay_117.apk) |
+| <img src="docs/icons/fdr.ioi.jslide2.png" width="32" height="32" alt="jSlide2"> | **jSlide2** | Plataformas 3D con tiempos y repeticiones. | 27.3 MB | [APK](https://f-droid.org/repo/fdr.ioi.jslide2_1001111.apk) |
+| <img src="docs/icons/com.tss.android.png" width="32" height="32" alt="Particle Physics"> | **Particle Physics** | Simulador táctil de partículas y física gravitatoria. | 0.2 MB | [APK](https://f-droid.org/repo/com.tss.android_70.apk) |
+| <img src="docs/icons/com.treig.peace_break.png" width="32" height="32" alt="Peace Break"> | **Peace Break** | Rompeladrillos moderno con aspectos desbloqueables. | 18.8 MB | [APK](https://f-droid.org/repo/com.treig.peace_break_12.apk) |
+| <img src="docs/icons/com.game.plutonic.png" width="32" height="32" alt="Plutonic"> | **Plutonic** | Fusión de planetas con física estilo Suika. | 26.7 MB | [APK](https://f-droid.org/repo/com.game.plutonic_72.apk) |
+| <img src="docs/icons/com.shatteredpixel.shatteredpixeldungeon.png" width="32" height="32" alt="Shattered Pixel Dungeon"> | **Shattered Pixel Dungeon** | Aventura RPG por turnos en mazmorras generadas al azar. | 29.1 MB | [APK](https://f-droid.org/repo/com.shatteredpixel.shatteredpixeldungeon_932.apk) |
+| <img src="docs/icons/org.supertuxkart.stk.png" width="32" height="32" alt="SuperTuxKart"> | **SuperTuxKart** | Carreras 3D tipo kart con pistas, copas y objetos. | 157.7 MB | [APK](https://f-droid.org/repo/org.supertuxkart.stk_312.apk) |
+
+### Clásicos y Puzzles (17)
+
+| Logo | Juego | Descripción | Peso | Descarga |
+| :---: | :--- | :--- | :---: | :---: |
+| <img src="docs/icons/com.bagaturchess.png" width="32" height="32" alt="Bagatur Chess"> | **Bagatur Chess** | Ajedrez offline con 16 niveles de dificultad. | 10.4 MB | [APK](https://f-droid.org/repo/com.bagaturchess_138.apk) |
+| <img src="docs/icons/me.lecaro.breakout.png" width="32" height="32" alt="Breakout 71"> | **Breakout 71** | Rompeladrillos clásico con mejoras progresivas. | 0.5 MB | [APK](https://f-droid.org/repo/me.lecaro.breakout_29856654.apk) |
+| <img src="docs/icons/pt.tiago.bubblenight.png" width="32" height="32" alt="Bubble Night"> | **Bubble Night** | Disparar burbujas offline con 600 niveles. | 10.4 MB | [APK](https://f-droid.org/repo/pt.tiago.bubblenight_27.apk) |
+| <img src="docs/icons/se.tube42.kidsmem.android.png" width="32" height="32" alt="Candy Memory"> | **Candy Memory** | Memoria rápida de pares ilustrados. | 3.7 MB | [APK](https://f-droid.org/repo/se.tube42.kidsmem.android_17.apk) |
+| <img src="docs/icons/io.github.choganhq.chogan.png" width="32" height="32" alt="Chogan"> | **Chogan** | Colección offline: air hockey, pool, ajedrez, sudoku y solitario. | 6.6 MB | [APK](https://f-droid.org/repo/io.github.choganhq.chogan_70.apk) |
+| <img src="docs/icons/org.secuso.privacyfriendlydame.png" width="32" height="32" alt="Damas"> | **Damas** | Damas clásicas contra CPU o dos jugadores. | 6.2 MB | [APK](https://f-droid.org/repo/org.secuso.privacyfriendlydame_101.apk) |
+| <img src="docs/icons/com.quaap.dodatheexploda.png" width="32" height="32" alt="Doda The Exploda"> | **Doda The Exploda** | Búsqueda de objetos ocultos para chicos. | 2.5 MB | [APK](https://f-droid.org/repo/com.quaap.dodatheexploda_3.apk) |
+| <img src="docs/icons/com.sidhant.flow.png" width="32" height="32" alt="Flow"> | **Flow** | Conectar puntos del mismo color sin cruzar líneas. | 7.5 MB | [APK](https://f-droid.org/repo/com.sidhant.flow_12.apk) |
+| <img src="docs/icons/de.saschahlusiak.freebloks.png" width="32" height="32" alt="Freebloks"> | **Freebloks** | Estrategia de tablero con piezas geométricas tipo Blokus. | 5.5 MB | [APK](https://f-droid.org/repo/de.saschahlusiak.freebloks_187.apk) |
+| <img src="docs/icons/io.gitlab.derjosef.jigsaw.png" width="32" height="32" alt="Jigsaw"> | **Jigsaw** | Rompecabezas clásicos por piezas. | 17.7 MB | [APK](https://f-droid.org/repo/io.gitlab.derjosef.jigsaw_10302.apk) |
+| <img src="docs/icons/com.kingalex.kingpong.png" width="32" height="32" alt="King Pong"> | **King Pong** | Pong clásico con modo campaña. | 0.6 MB | [APK](https://f-droid.org/repo/com.kingalex.kingpong_8.apk) |
+| <img src="docs/icons/org.pgnapps.pk2.png" width="32" height="32" alt="Pekka Kana 2"> | **Pekka Kana 2** | Plataformas clásico 2D con decenas de niveles. | 14.1 MB | [APK](https://f-droid.org/repo/org.pgnapps.pk2_1029.apk) |
+| <img src="docs/icons/com.sidhant.pipes.png" width="32" height="32" alt="Pipes"> | **Pipes** | Rotar tuberías para completar el circuito de agua. | 8.1 MB | [APK](https://f-droid.org/repo/com.sidhant.pipes_22.apk) |
+| <img src="docs/icons/com.agateau.tinywheels.android.png" width="32" height="32" alt="Pixel Wheels"> | **Pixel Wheels** | Carreras retro desde arriba estilo arcade. | 28.1 MB | [APK](https://f-droid.org/repo/com.agateau.tinywheels.android_33.apk) |
+| <img src="docs/icons/red.drugi.snakes.png" width="32" height="32" alt="Snakes"> | **Snakes** | Clásico snake con oponentes controlados por CPU. | 46.3 MB | [APK](https://f-droid.org/repo/red.drugi.snakes_20.apk) |
+| <img src="docs/icons/com.maze_squirrel.png" width="32" height="32" alt="Squirrel Maze 2D"> | **Squirrel Maze 2D** | Laberintos generados en cada partida. | 6.7 MB | [APK](https://f-droid.org/repo/com.maze_squirrel_124.apk) |
+| <img src="docs/icons/com.dozingcatsoftware.bouncy.png" width="32" height="32" alt="Vector Pinball"> | **Vector Pinball** | Mesas de pinball clásico de respuesta fluida. | 3.1 MB | [APK](https://f-droid.org/repo/com.dozingcatsoftware.bouncy_43.apk) |
+
+## Licencias y privacidad
+
+- El código fuente de **S7 Edge Turbo** y los scripts de este repositorio se distribuyen bajo licencia [MIT](LICENSE).
+- Este repositorio no aloja APKs de terceros ni datos personales; cada enlace apunta directamente a las descargas oficiales de F-Droid y conserva la licencia libre de sus respectivos autores.

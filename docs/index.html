@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>S7 Edge Turbo — Optimizador nativo y pack de 45 juegos para Galaxy S7 Edge</title>
+  <link rel="icon" type="image/svg+xml" href="icons/s7-edge-turbo.svg">
   <meta name="description" content="Optimizador nativo para Samsung Galaxy S7 Edge (Android 8.0) y catálogo de 45 juegos ARM64 gratuitos sin anuncios listos para instalar vía ADB y Antigravity.">
   <meta property="og:title" content="S7 Edge Turbo — Optimizador y 45 juegos para Galaxy S7 Edge">
   <meta property="og:description" content="App nativa S7 Edge Turbo v2.0 (29 KB), guía de Depuración USB y 45 juegos verificados para Android 8.0 ARM64.">
@@ -75,9 +76,16 @@
 
     .brand {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
       min-width: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
     }
 
     .brand strong {
@@ -340,8 +348,29 @@
     .game-head {
       display: flex;
       align-items: flex-start;
+      gap: 12px;
+    }
+
+    .game-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .game-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .game-title-row {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .game-name {
@@ -423,6 +452,7 @@
   <header>
     <div class="nav">
       <div class="brand">
+        <img class="brand-icon" src="icons/s7-edge-turbo.svg" width="28" height="28" alt="S7 Edge Turbo">
         <strong>S7 Edge Turbo</strong>
         <span>SM-G935F · Android 8.0</span>
       </div>
@@ -603,16 +633,19 @@ adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pr
 
         grid.innerHTML = filtered.map((g) => `
           <article class="game">
-            <div>
-              <div class="game-head">
-                <div class="game-name">${g.name}</div>
-                <span class="game-cat">${g.category}</span>
+            <div class="game-head">
+              <img class="game-icon" src="${g.icon}" width="52" height="52" loading="lazy" alt="${g.name}">
+              <div class="game-meta">
+                <div class="game-title-row">
+                  <div class="game-name">${g.name}</div>
+                  <span class="game-cat">${g.category}</span>
+                </div>
+                <p class="game-desc">${g.description}</p>
               </div>
-              <p class="game-desc">${g.description}</p>
             </div>
             <div class="game-foot tnum">
               <span>v${g.version} · ${g.sizeMb} MB · API ${g.minSdk}+</span>
-              <a class="dl-link" href="${g.apkUrl}" target="_blank" rel="noopener">APK</a>
+              <a class="dl-link" href="${g.apkUrl}" target="_blank" rel="noopener">Descargar APK</a>
             </div>
           </article>
         `).join("");
@@ -645,3 +678,4 @@ adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pr
   </script>
 </body>
 </html>
+

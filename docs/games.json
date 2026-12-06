@@ -8,7 +8,8 @@
     "minSdk": 24,
     "sizeMb": 11.4,
     "description": "Desafíos cortos de atención, memoria y agilidad numérica.",
-    "apkUrl": "https://f-droid.org/repo/com.inspiredandroid.braincup_164.apk"
+    "apkUrl": "https://f-droid.org/repo/com.inspiredandroid.braincup_164.apk",
+    "icon": "icons/com.inspiredandroid.braincup.png"
   },
   {
     "name": "Find Words",
@@ -19,7 +20,8 @@
     "minSdk": 24,
     "sizeMb": 7.7,
     "description": "Sopa de letras sin anuncios para practicar vocabulario y lectura.",
-    "apkUrl": "https://f-droid.org/repo/com.sidhant.findwords_22.apk"
+    "apkUrl": "https://f-droid.org/repo/com.sidhant.findwords_22.apk",
+    "icon": "icons/com.sidhant.findwords.png"
   },
   {
     "name": "GCompris",
@@ -30,7 +32,8 @@
     "minSdk": 16,
     "sizeMb": 66.0,
     "description": "Más de 150 actividades en español: lectura, sílabas, sumas, restas, reloj y lógica.",
-    "apkUrl": "https://f-droid.org/archive/net.gcompris.full_40301.apk"
+    "apkUrl": "https://f-droid.org/archive/net.gcompris.full_40301.apk",
+    "icon": "icons/net.gcompris.full.png"
   },
   {
     "name": "Learn Math",
@@ -41,7 +44,8 @@
     "minSdk": 24,
     "sizeMb": 8.0,
     "description": "Práctica rápida de sumas, restas y cálculo mental por niveles.",
-    "apkUrl": "https://f-droid.org/repo/com.sidhant.learnmath_62.apk"
+    "apkUrl": "https://f-droid.org/repo/com.sidhant.learnmath_62.apk",
+    "icon": "icons/com.sidhant.learnmath.png"
   },
   {
     "name": "Learning Memory",
@@ -52,7 +56,8 @@
     "minSdk": 1,
     "sizeMb": 2.9,
     "description": "Juego de memoria visual con letras, números y pares.",
-    "apkUrl": "https://f-droid.org/repo/eu.quelltext.memory_7.apk"
+    "apkUrl": "https://f-droid.org/repo/eu.quelltext.memory_7.apk",
+    "icon": "icons/eu.quelltext.memory.png"
   },
   {
     "name": "Mental Math",
@@ -63,7 +68,8 @@
     "minSdk": 24,
     "sizeMb": 5.5,
     "description": "Ejercicios de cálculo mental individual o en modo duelo para dos.",
-    "apkUrl": "https://f-droid.org/repo/com.helddertierwelt.mentalmath_31.apk"
+    "apkUrl": "https://f-droid.org/repo/com.helddertierwelt.mentalmath_31.apk",
+    "icon": "icons/com.helddertierwelt.mentalmath.png"
   },
   {
     "name": "Primary",
@@ -74,7 +80,8 @@
     "minSdk": 19,
     "sizeMb": 2.1,
     "description": "Práctica escolar básica de números, letras y memoria.",
-    "apkUrl": "https://f-droid.org/repo/com.quaap.primary_33.apk"
+    "apkUrl": "https://f-droid.org/repo/com.quaap.primary_33.apk",
+    "icon": "icons/com.quaap.primary.png"
   },
   {
     "name": "Tux Math",
@@ -85,7 +92,8 @@
     "minSdk": 23,
     "sizeMb": 19.8,
     "description": "Arcade de cálculo mental: resuelve sumas y restas antes de que caigan los meteoros.",
-    "apkUrl": "https://f-droid.org/repo/org.afrikalan.tuxmath_4.apk"
+    "apkUrl": "https://f-droid.org/repo/org.afrikalan.tuxmath_4.apk",
+    "icon": "icons/org.afrikalan.tuxmath.png"
   },
   {
     "name": "Tux Paint",
@@ -96,7 +104,8 @@
     "minSdk": 21,
     "sizeMb": 146.2,
     "description": "Estudio de dibujo infantil con pinceles, sellos y efectos de sonido.",
-    "apkUrl": "https://f-droid.org/repo/org.tuxpaint_9350.apk"
+    "apkUrl": "https://f-droid.org/repo/org.tuxpaint_9350.apk",
+    "icon": "icons/org.tuxpaint.png"
   },
   {
     "name": "Luanti (Minetest)",
@@ -107,7 +116,8 @@
     "minSdk": 21,
     "sizeMb": 41.5,
     "description": "Mundo abierto 3D de bloques tipo Minecraft. Instala VoxeLibre desde su menú interno.",
-    "apkUrl": "https://f-droid.org/repo/net.minetest.minetest_5180001.apk"
+    "apkUrl": "https://f-droid.org/repo/net.minetest.minetest_5180001.apk",
+    "icon": "icons/net.minetest.minetest.png"
   },
   {
     "name": "Mindustry",
@@ -118,7 +128,8 @@
     "minSdk": 21,
     "sizeMb": 74.6,
     "description": "Construcción de fábricas, recursos y defensa de base.",
-    "apkUrl": "https://f-droid.org/repo/io.anuke.mindustry_1116.apk"
+    "apkUrl": "https://f-droid.org/repo/io.anuke.mindustry_1116.apk",
+    "icon": "icons/io.anuke.mindustry.png"
   },
   {
     "name": "Play Maker",
@@ -129,7 +140,8 @@
     "minSdk": 24,
     "sizeMb": 42.7,
     "description": "Editor y juego de plataformas para diseñar niveles propios.",
-    "apkUrl": "https://f-droid.org/repo/nodomain.playmaker_23.apk"
+    "apkUrl": "https://f-droid.org/repo/nodomain.playmaker_23.apk",
+    "icon": "icons/nodomain.playmaker.png"
   },
   {
     "name": "Principia",
@@ -140,7 +152,8 @@
     "minSdk": 21,
     "sizeMb": 28.7,
     "description": "Sandbox de física para armar autos, robots, puentes y circuitos.",
-    "apkUrl": "https://f-droid.org/repo/com.bithack.principia_46.apk"
+    "apkUrl": "https://f-droid.org/repo/com.bithack.principia_46.apk",
+    "icon": "icons/com.bithack.principia.png"
   },
   {
     "name": "AAAAXY",
@@ -151,7 +164,8 @@
     "minSdk": 23,
     "sizeMb": 46.0,
     "description": "Plataformas no lineal con rompecabezas de espacios imposibles.",
-    "apkUrl": "https://f-droid.org/repo/io.github.divverent.aaaaxy_108300344.apk"
+    "apkUrl": "https://f-droid.org/repo/io.github.divverent.aaaaxy_108300344.apk",
+    "icon": "icons/io.github.divverent.aaaaxy.png"
   },
   {
     "name": "Alex vs Bus",
@@ -162,7 +176,8 @@
     "minSdk": 16,
     "sizeMb": 2.0,
     "description": "Carrera de plataformas 2D contrarreloj.",
-    "apkUrl": "https://f-droid.org/repo/com.github.m374lx.alexvsbus_5.apk"
+    "apkUrl": "https://f-droid.org/repo/com.github.m374lx.alexvsbus_5.apk",
+    "icon": "icons/com.github.m374lx.alexvsbus.png"
   },
   {
     "name": "Anuto TD",
@@ -173,7 +188,8 @@
     "minSdk": 23,
     "sizeMb": 6.0,
     "description": "Defensa de torres limpia y directa.",
-    "apkUrl": "https://f-droid.org/repo/ch.logixisland.anuto_34.apk"
+    "apkUrl": "https://f-droid.org/repo/ch.logixisland.anuto_34.apk",
+    "icon": "icons/ch.logixisland.anuto.png"
   },
   {
     "name": "BlastOff",
@@ -184,7 +200,8 @@
     "minSdk": 21,
     "sizeMb": 56.1,
     "description": "Runner espacial de estilo vectorial.",
-    "apkUrl": "https://f-droid.org/repo/com.ranger.blastoff_100016.apk"
+    "apkUrl": "https://f-droid.org/repo/com.ranger.blastoff_100016.apk",
+    "icon": "icons/com.ranger.blastoff.png"
   },
   {
     "name": "Dima Defense",
@@ -195,7 +212,8 @@
     "minSdk": 24,
     "sizeMb": 12.0,
     "description": "Defensa de torres por oleadas.",
-    "apkUrl": "https://f-droid.org/repo/org.xolatgames.dima.defense_20.apk"
+    "apkUrl": "https://f-droid.org/repo/org.xolatgames.dima.defense_20.apk",
+    "icon": "icons/org.xolatgames.dima.defense.png"
   },
   {
     "name": "Echo Tiles",
@@ -206,7 +224,8 @@
     "minSdk": 24,
     "sizeMb": 15.0,
     "description": "Juego rítmico estilo piano tiles sin anuncios.",
-    "apkUrl": "https://f-droid.org/repo/com.sidhant.echotiles_22.apk"
+    "apkUrl": "https://f-droid.org/repo/com.sidhant.echotiles_22.apk",
+    "icon": "icons/com.sidhant.echotiles.png"
   },
   {
     "name": "Egg Returns Home",
@@ -217,7 +236,8 @@
     "minSdk": 24,
     "sizeMb": 82.9,
     "description": "Plataformas 2D accesible y directo.",
-    "apkUrl": "https://f-droid.org/repo/com.yepgoryo.EggReturnsHome_1.apk"
+    "apkUrl": "https://f-droid.org/repo/com.yepgoryo.EggReturnsHome_1.apk",
+    "icon": "icons/com.yepgoryo.EggReturnsHome.png"
   },
   {
     "name": "FaFa Runner",
@@ -228,7 +248,8 @@
     "minSdk": 24,
     "sizeMb": 34.6,
     "description": "Runner continuo de reflejos con gráficos coloridos.",
-    "apkUrl": "https://f-droid.org/repo/com.chenyifaer.fafarunner_397.apk"
+    "apkUrl": "https://f-droid.org/repo/com.chenyifaer.fafarunner_397.apk",
+    "icon": "icons/com.chenyifaer.fafarunner.png"
   },
   {
     "name": "Gravity Force",
@@ -239,7 +260,8 @@
     "minSdk": 23,
     "sizeMb": 6.6,
     "description": "Experimentación con órbitas y asteroides en el espacio.",
-    "apkUrl": "https://f-droid.org/repo/com.gravityplay_117.apk"
+    "apkUrl": "https://f-droid.org/repo/com.gravityplay_117.apk",
+    "icon": "icons/com.gravityplay.png"
   },
   {
     "name": "jSlide2",
@@ -250,7 +272,8 @@
     "minSdk": 24,
     "sizeMb": 27.3,
     "description": "Plataformas 3D con tiempos y repeticiones.",
-    "apkUrl": "https://f-droid.org/repo/fdr.ioi.jslide2_1001111.apk"
+    "apkUrl": "https://f-droid.org/repo/fdr.ioi.jslide2_1001111.apk",
+    "icon": "icons/fdr.ioi.jslide2.png"
   },
   {
     "name": "Particle Physics",
@@ -261,7 +284,8 @@
     "minSdk": 24,
     "sizeMb": 0.2,
     "description": "Simulador táctil de partículas y física gravitatoria.",
-    "apkUrl": "https://f-droid.org/repo/com.tss.android_70.apk"
+    "apkUrl": "https://f-droid.org/repo/com.tss.android_70.apk",
+    "icon": "icons/com.tss.android.png"
   },
   {
     "name": "Peace Break",
@@ -272,7 +296,8 @@
     "minSdk": 24,
     "sizeMb": 18.8,
     "description": "Rompeladrillos moderno con aspectos desbloqueables.",
-    "apkUrl": "https://f-droid.org/repo/com.treig.peace_break_12.apk"
+    "apkUrl": "https://f-droid.org/repo/com.treig.peace_break_12.apk",
+    "icon": "icons/com.treig.peace_break.png"
   },
   {
     "name": "Plutonic",
@@ -283,7 +308,8 @@
     "minSdk": 24,
     "sizeMb": 26.7,
     "description": "Fusión de planetas con física estilo Suika.",
-    "apkUrl": "https://f-droid.org/repo/com.game.plutonic_72.apk"
+    "apkUrl": "https://f-droid.org/repo/com.game.plutonic_72.apk",
+    "icon": "icons/com.game.plutonic.png"
   },
   {
     "name": "Shattered Pixel Dungeon",
@@ -294,7 +320,8 @@
     "minSdk": 21,
     "sizeMb": 29.1,
     "description": "Aventura RPG por turnos en mazmorras generadas al azar.",
-    "apkUrl": "https://f-droid.org/repo/com.shatteredpixel.shatteredpixeldungeon_932.apk"
+    "apkUrl": "https://f-droid.org/repo/com.shatteredpixel.shatteredpixeldungeon_932.apk",
+    "icon": "icons/com.shatteredpixel.shatteredpixeldungeon.png"
   },
   {
     "name": "SuperTuxKart",
@@ -305,7 +332,8 @@
     "minSdk": 16,
     "sizeMb": 157.7,
     "description": "Carreras 3D tipo kart con pistas, copas y objetos.",
-    "apkUrl": "https://f-droid.org/repo/org.supertuxkart.stk_312.apk"
+    "apkUrl": "https://f-droid.org/repo/org.supertuxkart.stk_312.apk",
+    "icon": "icons/org.supertuxkart.stk.png"
   },
   {
     "name": "Bagatur Chess",
@@ -316,7 +344,8 @@
     "minSdk": 23,
     "sizeMb": 10.4,
     "description": "Ajedrez offline con 16 niveles de dificultad.",
-    "apkUrl": "https://f-droid.org/repo/com.bagaturchess_138.apk"
+    "apkUrl": "https://f-droid.org/repo/com.bagaturchess_138.apk",
+    "icon": "icons/com.bagaturchess.png"
   },
   {
     "name": "Breakout 71",
@@ -327,7 +356,8 @@
     "minSdk": 23,
     "sizeMb": 0.5,
     "description": "Rompeladrillos clásico con mejoras progresivas.",
-    "apkUrl": "https://f-droid.org/repo/me.lecaro.breakout_29856654.apk"
+    "apkUrl": "https://f-droid.org/repo/me.lecaro.breakout_29856654.apk",
+    "icon": "icons/me.lecaro.breakout.png"
   },
   {
     "name": "Bubble Night",
@@ -338,7 +368,8 @@
     "minSdk": 26,
     "sizeMb": 10.4,
     "description": "Disparar burbujas offline con 600 niveles.",
-    "apkUrl": "https://f-droid.org/repo/pt.tiago.bubblenight_27.apk"
+    "apkUrl": "https://f-droid.org/repo/pt.tiago.bubblenight_27.apk",
+    "icon": "icons/pt.tiago.bubblenight.png"
   },
   {
     "name": "Candy Memory",
@@ -349,7 +380,8 @@
     "minSdk": 11,
     "sizeMb": 3.7,
     "description": "Memoria rápida de pares ilustrados.",
-    "apkUrl": "https://f-droid.org/repo/se.tube42.kidsmem.android_17.apk"
+    "apkUrl": "https://f-droid.org/repo/se.tube42.kidsmem.android_17.apk",
+    "icon": "icons/se.tube42.kidsmem.android.png"
   },
   {
     "name": "Chogan",
@@ -360,7 +392,8 @@
     "minSdk": 24,
     "sizeMb": 6.6,
     "description": "Colección offline: air hockey, pool, ajedrez, sudoku y solitario.",
-    "apkUrl": "https://f-droid.org/repo/io.github.choganhq.chogan_70.apk"
+    "apkUrl": "https://f-droid.org/repo/io.github.choganhq.chogan_70.apk",
+    "icon": "icons/io.github.choganhq.chogan.png"
   },
   {
     "name": "Damas",
@@ -371,7 +404,8 @@
     "minSdk": 21,
     "sizeMb": 6.2,
     "description": "Damas clásicas contra CPU o dos jugadores.",
-    "apkUrl": "https://f-droid.org/repo/org.secuso.privacyfriendlydame_101.apk"
+    "apkUrl": "https://f-droid.org/repo/org.secuso.privacyfriendlydame_101.apk",
+    "icon": "icons/org.secuso.privacyfriendlydame.png"
   },
   {
     "name": "Doda The Exploda",
@@ -382,7 +416,8 @@
     "minSdk": 18,
     "sizeMb": 2.5,
     "description": "Búsqueda de objetos ocultos para chicos.",
-    "apkUrl": "https://f-droid.org/repo/com.quaap.dodatheexploda_3.apk"
+    "apkUrl": "https://f-droid.org/repo/com.quaap.dodatheexploda_3.apk",
+    "icon": "icons/com.quaap.dodatheexploda.png"
   },
   {
     "name": "Flow",
@@ -393,7 +428,8 @@
     "minSdk": 24,
     "sizeMb": 7.5,
     "description": "Conectar puntos del mismo color sin cruzar líneas.",
-    "apkUrl": "https://f-droid.org/repo/com.sidhant.flow_12.apk"
+    "apkUrl": "https://f-droid.org/repo/com.sidhant.flow_12.apk",
+    "icon": "icons/com.sidhant.flow.png"
   },
   {
     "name": "Freebloks",
@@ -404,7 +440,8 @@
     "minSdk": 26,
     "sizeMb": 5.5,
     "description": "Estrategia de tablero con piezas geométricas tipo Blokus.",
-    "apkUrl": "https://f-droid.org/repo/de.saschahlusiak.freebloks_187.apk"
+    "apkUrl": "https://f-droid.org/repo/de.saschahlusiak.freebloks_187.apk",
+    "icon": "icons/de.saschahlusiak.freebloks.png"
   },
   {
     "name": "Jigsaw",
@@ -415,7 +452,8 @@
     "minSdk": 21,
     "sizeMb": 17.7,
     "description": "Rompecabezas clásicos por piezas.",
-    "apkUrl": "https://f-droid.org/repo/io.gitlab.derjosef.jigsaw_10302.apk"
+    "apkUrl": "https://f-droid.org/repo/io.gitlab.derjosef.jigsaw_10302.apk",
+    "icon": "icons/io.gitlab.derjosef.jigsaw.png"
   },
   {
     "name": "King Pong",
@@ -426,7 +464,8 @@
     "minSdk": 24,
     "sizeMb": 0.6,
     "description": "Pong clásico con modo campaña.",
-    "apkUrl": "https://f-droid.org/repo/com.kingalex.kingpong_8.apk"
+    "apkUrl": "https://f-droid.org/repo/com.kingalex.kingpong_8.apk",
+    "icon": "icons/com.kingalex.kingpong.png"
   },
   {
     "name": "Pekka Kana 2",
@@ -437,7 +476,8 @@
     "minSdk": 16,
     "sizeMb": 14.1,
     "description": "Plataformas clásico 2D con decenas de niveles.",
-    "apkUrl": "https://f-droid.org/repo/org.pgnapps.pk2_1029.apk"
+    "apkUrl": "https://f-droid.org/repo/org.pgnapps.pk2_1029.apk",
+    "icon": "icons/org.pgnapps.pk2.png"
   },
   {
     "name": "Pipes",
@@ -448,7 +488,8 @@
     "minSdk": 24,
     "sizeMb": 8.1,
     "description": "Rotar tuberías para completar el circuito de agua.",
-    "apkUrl": "https://f-droid.org/repo/com.sidhant.pipes_22.apk"
+    "apkUrl": "https://f-droid.org/repo/com.sidhant.pipes_22.apk",
+    "icon": "icons/com.sidhant.pipes.png"
   },
   {
     "name": "Pixel Wheels",
@@ -459,7 +500,8 @@
     "minSdk": 19,
     "sizeMb": 28.1,
     "description": "Carreras retro desde arriba estilo arcade.",
-    "apkUrl": "https://f-droid.org/repo/com.agateau.tinywheels.android_33.apk"
+    "apkUrl": "https://f-droid.org/repo/com.agateau.tinywheels.android_33.apk",
+    "icon": "icons/com.agateau.tinywheels.android.png"
   },
   {
     "name": "Snakes",
@@ -470,7 +512,8 @@
     "minSdk": 21,
     "sizeMb": 46.3,
     "description": "Clásico snake con oponentes controlados por CPU.",
-    "apkUrl": "https://f-droid.org/repo/red.drugi.snakes_20.apk"
+    "apkUrl": "https://f-droid.org/repo/red.drugi.snakes_20.apk",
+    "icon": "icons/red.drugi.snakes.png"
   },
   {
     "name": "Squirrel Maze 2D",
@@ -481,7 +524,8 @@
     "minSdk": 23,
     "sizeMb": 6.7,
     "description": "Laberintos generados en cada partida.",
-    "apkUrl": "https://f-droid.org/repo/com.maze_squirrel_124.apk"
+    "apkUrl": "https://f-droid.org/repo/com.maze_squirrel_124.apk",
+    "icon": "icons/com.maze_squirrel.png"
   },
   {
     "name": "Vector Pinball",
@@ -492,6 +536,7 @@
     "minSdk": 4,
     "sizeMb": 3.1,
     "description": "Mesas de pinball clásico de respuesta fluida.",
-    "apkUrl": "https://f-droid.org/repo/com.dozingcatsoftware.bouncy_43.apk"
+    "apkUrl": "https://f-droid.org/repo/com.dozingcatsoftware.bouncy_43.apk",
+    "icon": "icons/com.dozingcatsoftware.bouncy.png"
   }
 ]
