@@ -356,7 +356,8 @@
       height: 52px;
       border-radius: 12px;
       border: 1px solid var(--hairline);
-      background: var(--canvas);
+      background: #FFFFFF;
+      padding: 3px;
       object-fit: contain;
       flex-shrink: 0;
     }
@@ -631,10 +632,12 @@ adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pr
           return okCat && okQ;
         });
 
-        grid.innerHTML = filtered.map((g) => `
+        grid.innerHTML = filtered.map((g) => {
+          const iconSrc = g.icon || ("icons/" + g.package + ".png");
+          return `
           <article class="game">
             <div class="game-head">
-              <img class="game-icon" src="${g.icon}" width="52" height="52" loading="lazy" alt="${g.name}">
+              <img class="game-icon" src="${iconSrc}?v=3" width="52" height="52" loading="lazy" alt="${g.name}">
               <div class="game-meta">
                 <div class="game-title-row">
                   <div class="game-name">${g.name}</div>
@@ -648,7 +651,8 @@ adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pr
               <a class="dl-link" href="${g.apkUrl}" target="_blank" rel="noopener">Descargar APK</a>
             </div>
           </article>
-        `).join("");
+        `;
+        }).join("");
       }
 
       document.getElementById("catTabs").addEventListener("click", (e) => {
@@ -662,7 +666,7 @@ adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pr
 
       searchInput.addEventListener("input", render);
 
-      fetch("games.json")
+      fetch("games.json?v=3", { cache: "no-store" })
         .then((r) => r.json())
         .then((data) => {
           allGames = data;
