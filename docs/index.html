@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>S7 Edge Turbo — Optimizador nativo y pack de 45 juegos para Galaxy S7 Edge</title>
+  <meta name="description" content="Optimizador nativo para Samsung Galaxy S7 Edge (Android 8.0) y catálogo de 45 juegos ARM64 gratuitos sin anuncios listos para instalar vía ADB y Antigravity.">
+  <meta property="og:title" content="S7 Edge Turbo — Optimizador y 45 juegos para Galaxy S7 Edge">
+  <meta property="og:description" content="App nativa S7 Edge Turbo v2.0 (29 KB), guía de Depuración USB y 45 juegos verificados para Android 8.0 ARM64.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --canvas: #F5F5F7;
+      --surface: #FFFFFF;
+      --track: #E5E5EA;
+      --hairline: #E5E5EA;
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --accent: #007AFF;
+      --accent-hover: #0062CC;
+      --ok: #248A3D;
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --canvas: #000000;
+      --surface: #1C1C1E;
+      --track: #2C2C2E;
+      --hairline: #2C2C2E;
+      --text-primary: #F5F5F7;
+      --text-secondary: #98989D;
+      --accent: #0A84FF;
+      --accent-hover: #409CFF;
+      --ok: #30D158;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 max(20px, env(safe-area-inset-left)) 64px max(20px, env(safe-area-inset-right));
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px max(20px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand strong {
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--hairline);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-small {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    main { padding-top: 32px; }
+
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ok);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      max-width: 680px;
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    section {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    section:last-of-type { border-bottom: 0; }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      letter-spacing: -0.015em;
+    }
+
+    .sec-sub {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    ol.steps {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-primary);
+    }
+
+    ol.steps li {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    ol.steps li:last-child { margin-bottom: 0; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: var(--track);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre {
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--track);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--text-primary);
+    }
+
+    .search {
+      min-height: 44px;
+      min-width: 240px;
+      flex: 1 1 240px;
+      max-width: 320px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .game {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .game-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .game-name {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .game-cat {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--track);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .game-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .game-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .dl-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 6px 0;
+    }
+    .dl-link:hover { text-decoration: underline; }
+
+    .note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    footer {
+      padding-top: 24px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .brand span { display: none; }
+      .games-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <strong>S7 Edge Turbo</strong>
+        <span>SM-G935F · Android 8.0</span>
+      </div>
+      <div class="nav-actions">
+        <button id="themeBtn" class="btn btn-secondary btn-small" type="button" title="Cambiar entre tema claro y OLED oscuro">OLED</button>
+        <a class="btn btn-primary btn-small" href="downloads/S7EdgeTurbo-v2.0.apk" download>Descargar APK v2.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="pill">Solo Galaxy S7 Edge (SM-G935F · Android 8.0 ARM64)</div>
+      <h1>Optimizador nativo y 45 juegos listos para instalar</h1>
+      <p class="lead">
+        Conjunto completo para dejar un Galaxy S7 Edge rápido, sin bloatware y con 45 juegos gratuitos y sin anuncios (lectura, matemática, construcción tipo Minecraft, 3D y clásicos). Todo funciona por Depuración USB sin root y es reversible.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="downloads/S7EdgeTurbo-v2.0.apk" download>Descargar S7 Edge Turbo v2.0 (29 KB)</a>
+        <a class="btn btn-secondary" href="#setup">Cómo conectar el S7 Edge</a>
+        <a class="btn btn-secondary" href="#catalogo">Ver los 45 juegos</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Juegos verificados</div>
+          <div class="stat-val tnum" id="statCount">45</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Peso del pack</div>
+          <div class="stat-val tnum" id="statSize">1.15 GB</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">App optimizadora</div>
+          <div class="stat-val tnum">29 KB</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Compatibilidad</div>
+          <div class="stat-val tnum">API 26 · ARM64</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="setup">
+      <h2>1. Configura el S7 Edge en modo desarrollo antes de conectar</h2>
+      <p class="sec-sub">Android 8.0 requiere cable micro-USB de datos para habilitar ADB. Sigue estos pasos exactos para evitar bloqueos de conexión.</p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>En el Galaxy S7 Edge</h3>
+          <ol class="steps">
+            <li>Abre <strong>Ajustes &gt; Pantalla &gt; Tiempo de espera</strong> y cámbialo a <strong>2 o 5 minutos</strong>.</li>
+            <li>Ve a <strong>Ajustes &gt; Acerca del teléfono &gt; Información de software</strong> y toca <strong>7 veces</strong> en <strong>Número de compilación</strong>.</li>
+            <li>Entra a <strong>Ajustes &gt; Opciones de desarrollador</strong> y activa <strong>Depuración USB</strong>.</li>
+            <li>Conecta el cable USB a la PC y elige <strong>Transferir archivos (MTP)</strong> en la notificación USB.</li>
+            <li>Si el aviso de permiso no aparece en 3 segundos, abre el marcador de <strong>Teléfono</strong>, escribe <code>*#0808#</code>, selecciona <strong>MTP + ADB</strong> y pulsa <strong>OK</strong>.</li>
+            <li>En el cuadro <em>¿Permitir depuración USB?</em> marca <strong>Permitir siempre</strong> y acepta.</li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>2. Instala todo en automático con Antigravity</h3>
+          <p class="note" style="margin-top:0">
+            Recomendamos conectar el S7 Edge por Depuración USB, clonar este repositorio y usar <strong>Antigravity</strong> para ejecutar la optimización, instalar la app con permisos nativos y bajar los 45 juegos sin pasos manuales.
+          </p>
+          <pre id="agyPrompt">Tengo un Galaxy S7 Edge (SM-G935F, Android 8.0) conectado por Depuración USB.
+Ejecuta scripts/optimize-s7edge.sh para limpiar bloatware, instalar S7 Edge Turbo v2.0 con sus permisos ADB,
+y luego ejecuta scripts/install-pack.sh para instalar el pack de 45 juegos verificados con segundo plano restringido.</pre>
+          <button id="copyPromptBtn" class="btn btn-primary btn-small" type="button">Copiar instrucción para Antigravity</button>
+          <p class="note">
+            Manual en terminal: <code>./scripts/optimize-s7edge.sh &amp;&amp; ./scripts/install-pack.sh</code>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="app">
+      <h2>S7 Edge Turbo v2.0 — Qué hace en el teléfono</h2>
+      <p class="sec-sub">Compilada para Android 8.0 sin dependencias externas, sin anuncios y sin servicios en segundo plano.</p>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Optimización nativa real</h3>
+          <ol class="steps">
+            <li>Cierra procesos y juegos en segundo plano sin tocar WhatsApp, sistema ni control parental.</li>
+            <li>Limpia cachés en <code>Android/data/*/cache</code>, <code>code_cache</code> y miniaturas viejas.</li>
+            <li>Re-aplica 16 flags nativos de baja latencia Wi-Fi y desactiva el recorte de CPU de Samsung.</li>
+            <li>Incluye prueba real de ping (<code>1.1.1.1</code> / <code>8.8.8.8</code>) y descarga HTTP en Mbps.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>Permiso ADB (se aplica una sola vez)</h3>
+          <p class="note" style="margin-top:0">
+            Si instalas el APK manualmente sin el script, otorga el permiso nativo desde la PC con:
+          </p>
+          <pre id="adbCmd">adb install -r -g S7EdgeTurbo-v2.0.apk
+adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pre>
+          <button id="copyAdbBtn" class="btn btn-secondary btn-small" type="button">Copiar comandos ADB</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <h2>Catálogo de 45 juegos listos para Android 8.0 (ARM64)</h2>
+      <p class="sec-sub">APKs oficiales de F-Droid y F-Droid Archive verificados con <code>aapt2</code> para <code>minSdk &lt;= 26</code>. Cero anuncios.</p>
+
+      <div class="controls">
+        <div class="tabs" id="catTabs" role="tablist">
+          <button class="tab active" data-cat="Todos" type="button">Todos</button>
+          <button class="tab" data-cat="Educativos" type="button">Educativos</button>
+          <button class="tab" data-cat="Construcción" type="button">Construcción</button>
+          <button class="tab" data-cat="Modernos y 3D" type="button">Modernos y 3D</button>
+          <button class="tab" data-cat="Clásicos y Puzzles" type="button">Clásicos y Puzzles</button>
+        </div>
+        <input id="searchInput" class="search" type="search" placeholder="Buscar juego (ej. GCompris, Luanti, Kart)..." aria-label="Buscar juego">
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+      <p class="note">
+        Nota para <strong>Luanti (Minetest)</strong>: al abrirlo por primera vez, entra a <em>Contenido &gt; Explorar contenido en línea</em> e instala <strong>VoxeLibre</strong> para tener el modo completo tipo Minecraft (animales, aldeas, crafteo y creativo).
+      </p>
+    </section>
+
+    <footer>
+      <span>Galaxy S7 Edge (SM-G935F) · Android 8.0 · Reversible vía <code>scripts/restore-s7edge.sh</code></span>
+      <a href="https://github.com/mylnzon58/s7-edge-turbo" target="_blank" rel="noopener">Ver repositorio en GitHub</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const saved = localStorage.getItem("s7turbo_theme");
+      if (saved === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Claro";
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          localStorage.setItem("s7turbo_theme", "light");
+          themeBtn.textContent = "OLED";
+        } else {
+          root.setAttribute("data-theme", "dark");
+          localStorage.setItem("s7turbo_theme", "dark");
+          themeBtn.textContent = "Claro";
+        }
+      });
+
+      function wireCopy(btnId, sourceId, label) {
+        const btn = document.getElementById(btnId);
+        const src = document.getElementById(sourceId);
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(src.textContent.trim());
+            btn.textContent = "Copiado";
+            setTimeout(() => (btn.textContent = label), 1800);
+          } catch (_) {}
+        });
+      }
+      wireCopy("copyPromptBtn", "agyPrompt", "Copiar instrucción para Antigravity");
+      wireCopy("copyAdbBtn", "adbCmd", "Copiar comandos ADB");
+
+      let allGames = [];
+      let activeCat = "Todos";
+      const grid = document.getElementById("gamesGrid");
+      const searchInput = document.getElementById("searchInput");
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = allGames.filter((g) => {
+          const okCat = activeCat === "Todos" || g.category === activeCat;
+          const okQ = !q || g.name.toLowerCase().includes(q) || g.description.toLowerCase().includes(q) || g.package.toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+        grid.innerHTML = filtered.map((g) => `
+          <article class="game">
+            <div>
+              <div class="game-head">
+                <div class="game-name">${g.name}</div>
+                <span class="game-cat">${g.category}</span>
+              </div>
+              <p class="game-desc">${g.description}</p>
+            </div>
+            <div class="game-foot tnum">
+              <span>v${g.version} · ${g.sizeMb} MB · API ${g.minSdk}+</span>
+              <a class="dl-link" href="${g.apkUrl}" target="_blank" rel="noopener">APK</a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      document.getElementById("catTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab");
+        if (!btn) return;
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+
+      searchInput.addEventListener("input", render);
+
+      fetch("games.json")
+        .then((r) => r.json())
+        .then((data) => {
+          allGames = data;
+          document.getElementById("statCount").textContent = String(data.length);
+          const totalGb = data.reduce((acc, g) => acc + g.sizeMb, 0) / 1024;
+          document.getElementById("statSize").textContent = totalGb.toFixed(2) + " GB";
+          render();
+        })
+        .catch(() => {
+          grid.innerHTML = '<p class="note">No se pudo cargar games.json.</p>';
+        });
+    })();
+  </script>
+</body>
+</html>
