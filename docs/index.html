@@ -473,8 +473,8 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="downloads/S7EdgeTurbo-v3.0.apk" download>Descargar S7 Edge Turbo v3.0 (33 KB)</a>
-        <a class="btn btn-secondary" href="#setup">Cómo conectar el S7 Edge</a>
-        <a class="btn btn-secondary" href="#catalogo">Ver los 45 juegos</a>
+        <a class="btn btn-secondary" href="#playstore">Apps y Juegos Play Store</a>
+        <a class="btn btn-secondary" href="#catalogo">45 juegos sin anuncios</a>
       </div>
 
       <div class="stats">
@@ -553,6 +553,12 @@ adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pr
           <button id="copyAdbBtn" class="btn btn-secondary btn-small" type="button">Copiar comandos ADB</button>
         </div>
       </div>
+    </section>
+
+    <section id="playstore">
+      <h2>Apps actuales y juegos destacados en Play Store (1 toque)</h2>
+      <p class="sec-sub">Ábrelos desde Chrome en el S7 Edge para ir directo a su ficha oficial en Google Play Store (compatible con Android 8.0 y Family Link).</p>
+      <div class="games-grid" id="playstoreGrid"></div>
     </section>
 
     <section id="catalogo">
@@ -665,6 +671,31 @@ adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pr
       });
 
       searchInput.addEventListener("input", render);
+
+      fetch("playstore.json?v=1", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((items) => {
+          const psGrid = document.getElementById("playstoreGrid");
+          psGrid.innerHTML = items.map((g) => `
+            <article class="game">
+              <div class="game-head">
+                <img class="game-icon" src="${g.icon}?v=1" width="52" height="52" loading="lazy" alt="${g.name}">
+                <div class="game-meta">
+                  <div class="game-title-row">
+                    <div class="game-name">${g.name}</div>
+                    <span class="game-cat">${g.category}</span>
+                  </div>
+                  <p class="game-desc">${g.description}</p>
+                </div>
+              </div>
+              <div class="game-foot">
+                <span>Google Play oficial</span>
+                <a class="dl-link" href="https://play.google.com/store/apps/details?id=${g.package}" target="_blank" rel="noopener">Abrir Play Store</a>
+              </div>
+            </article>
+          `).join("");
+        })
+        .catch(() => {});
 
       fetch("games.json?v=3", { cache: "no-store" })
         .then((r) => r.json())

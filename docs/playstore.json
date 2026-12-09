@@ -1,0 +1,114 @@
+[
+  {
+    "name": "YouTube Music",
+    "package": "com.google.android.apps.youtube.music",
+    "category": "Apps actuales",
+    "description": "Música, playlists y videos musicales oficiales.",
+    "icon": "icons/com.google.android.apps.youtube.music.png"
+  },
+  {
+    "name": "YouTube Kids",
+    "package": "com.google.android.apps.youtube.kids",
+    "category": "Apps actuales",
+    "description": "Videos infantiles filtrados y compatibles con control parental.",
+    "icon": "icons/com.google.android.apps.youtube.kids.png"
+  },
+  {
+    "name": "TikTok Lite",
+    "package": "com.zhiliaoapp.musically.go",
+    "category": "Apps actuales",
+    "description": "Versión liviana de TikTok: corre mucho más fluida en 4 GB de RAM y ocupa menos espacio.",
+    "icon": "icons/com.zhiliaoapp.musically.go.png"
+  },
+  {
+    "name": "Spotify",
+    "package": "com.spotify.music",
+    "category": "Apps actuales",
+    "description": "Música y podcasts en streaming compatibles con Android 8.0.",
+    "icon": "icons/com.spotify.music.png"
+  },
+  {
+    "name": "Alto's Odyssey",
+    "package": "com.noodlecake.altosodyssey",
+    "category": "Juegos destacados",
+    "description": "Arte y paisajes desérticos a 60 FPS; luce increíble en la pantalla Super AMOLED.",
+    "icon": "icons/com.noodlecake.altosodyssey.png"
+  },
+  {
+    "name": "Mekorama",
+    "package": "com.martinmagni.mekorama",
+    "category": "Juegos destacados",
+    "description": "Puzzles 3D adorables con dioramas giratorios y editor de niveles (~10 MB).",
+    "icon": "icons/com.martinmagni.mekorama.png"
+  },
+  {
+    "name": "Badland",
+    "package": "com.frogmind.badland",
+    "category": "Juegos destacados",
+    "description": "Aventura de acción y física con arte 2D premiado, muy fluida en OLED.",
+    "icon": "icons/com.frogmind.badland.png"
+  },
+  {
+    "name": "Crossy Road",
+    "package": "com.yodo1.crossyroad",
+    "category": "Juegos destacados",
+    "description": "Arcade voxel estilo bloques con cientos de personajes coleccionables.",
+    "icon": "icons/com.yodo1.crossyroad.png"
+  },
+  {
+    "name": "Subway Surfers",
+    "package": "com.kiloo.subwaysurf",
+    "category": "Juegos destacados",
+    "description": "Runner 3D colorido, rápido y súper fluido en el S7 Edge.",
+    "icon": "icons/com.kiloo.subwaysurf.png"
+  },
+  {
+    "name": "Hill Climb Racing 2",
+    "package": "com.fingersoft.hcr2",
+    "category": "Juegos destacados",
+    "description": "Carreras de física 2D con vehículos mejorables y pistas variadas.",
+    "icon": "icons/com.fingersoft.hcr2.png"
+  },
+  {
+    "name": "Sonic Dash",
+    "package": "com.sega.sonicdash",
+    "category": "Juegos destacados",
+    "description": "Runner 3D oficial de Sonic con alta fluidez en Mali-T880.",
+    "icon": "icons/com.sega.sonicdash.png"
+  },
+  {
+    "name": "Cut the Rope",
+    "package": "com.zeptolab.ctr.ads",
+    "category": "Juegos destacados",
+    "description": "Puzzles de física pulidos y accesibles para chicos de 6 a 7 años.",
+    "icon": "icons/com.zeptolab.ctr.ads.png"
+  },
+  {
+    "name": "Plants vs. Zombies",
+    "package": "com.ea.game.pvzfree_row",
+    "category": "Juegos destacados",
+    "description": "Clásico de estrategia colorido y divertido.",
+    "icon": "icons/com.ea.game.pvzfree_row.png"
+  },
+  {
+    "name": "Brawl Stars",
+    "package": "com.supercell.brawlstars",
+    "category": "Juegos destacados",
+    "description": "Partidas rápidas 3v3 de Supercell (mismo estudio de Clash Royale).",
+    "icon": "icons/com.supercell.brawlstars.png"
+  },
+  {
+    "name": "Khan Academy Kids",
+    "package": "org.khankids.android",
+    "category": "Educativos Play Store",
+    "description": "Lectura, lógica y matemáticas con animaciones estilo película; gratis y sin anuncios.",
+    "icon": "icons/org.khankids.android.png"
+  },
+  {
+    "name": "Duolingo",
+    "package": "com.duolingo",
+    "category": "Educativos Play Store",
+    "description": "Práctica gamificada de idiomas, matemáticas y música.",
+    "icon": "icons/com.duolingo.png"
+  }
+]

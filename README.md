@@ -79,6 +79,29 @@ Para compilar el APK desde cero (requiere JDK 17 y Android SDK build-tools):
 ./app/build.sh
 ```
 
+## Apps actuales y juegos destacados (Google Play Store)
+
+Se instalan directo desde Google Play Store oficial (compatibles con Android 8.0 y Family Link). Puedes abrirlos desde la página de GitHub Pages en el teléfono o desde PC con `./scripts/open-playstore-pack.sh`.
+
+| Logo | App / Juego | Categoría | Descripción | Play Store |
+| :---: | :--- | :--- | :--- | :---: |
+| <img src="docs/icons/com.google.android.apps.youtube.music.png" width="32" height="32" alt="YouTube Music"> | **YouTube Music** | Apps actuales | Música, playlists y videos musicales oficiales. | [Abrir](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
+| <img src="docs/icons/com.google.android.apps.youtube.kids.png" width="32" height="32" alt="YouTube Kids"> | **YouTube Kids** | Apps actuales | Videos infantiles filtrados y compatibles con control parental. | [Abrir](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.kids) |
+| <img src="docs/icons/com.zhiliaoapp.musically.go.png" width="32" height="32" alt="TikTok Lite"> | **TikTok Lite** | Apps actuales | Versión liviana de TikTok: corre mucho más fluida en 4 GB de RAM y ocupa menos espacio. | [Abrir](https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically.go) |
+| <img src="docs/icons/com.spotify.music.png" width="32" height="32" alt="Spotify"> | **Spotify** | Apps actuales | Música y podcasts en streaming compatibles con Android 8.0. | [Abrir](https://play.google.com/store/apps/details?id=com.spotify.music) |
+| <img src="docs/icons/com.noodlecake.altosodyssey.png" width="32" height="32" alt="Alto's Odyssey"> | **Alto's Odyssey** | Juegos destacados | Arte y paisajes desérticos a 60 FPS; luce increíble en la pantalla Super AMOLED. | [Abrir](https://play.google.com/store/apps/details?id=com.noodlecake.altosodyssey) |
+| <img src="docs/icons/com.martinmagni.mekorama.png" width="32" height="32" alt="Mekorama"> | **Mekorama** | Juegos destacados | Puzzles 3D adorables con dioramas giratorios y editor de niveles (~10 MB). | [Abrir](https://play.google.com/store/apps/details?id=com.martinmagni.mekorama) |
+| <img src="docs/icons/com.frogmind.badland.png" width="32" height="32" alt="Badland"> | **Badland** | Juegos destacados | Aventura de acción y física con arte 2D premiado, muy fluida en OLED. | [Abrir](https://play.google.com/store/apps/details?id=com.frogmind.badland) |
+| <img src="docs/icons/com.yodo1.crossyroad.png" width="32" height="32" alt="Crossy Road"> | **Crossy Road** | Juegos destacados | Arcade voxel estilo bloques con cientos de personajes coleccionables. | [Abrir](https://play.google.com/store/apps/details?id=com.yodo1.crossyroad) |
+| <img src="docs/icons/com.kiloo.subwaysurf.png" width="32" height="32" alt="Subway Surfers"> | **Subway Surfers** | Juegos destacados | Runner 3D colorido, rápido y súper fluido en el S7 Edge. | [Abrir](https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf) |
+| <img src="docs/icons/com.fingersoft.hcr2.png" width="32" height="32" alt="Hill Climb Racing 2"> | **Hill Climb Racing 2** | Juegos destacados | Carreras de física 2D con vehículos mejorables y pistas variadas. | [Abrir](https://play.google.com/store/apps/details?id=com.fingersoft.hcr2) |
+| <img src="docs/icons/com.sega.sonicdash.png" width="32" height="32" alt="Sonic Dash"> | **Sonic Dash** | Juegos destacados | Runner 3D oficial de Sonic con alta fluidez en Mali-T880. | [Abrir](https://play.google.com/store/apps/details?id=com.sega.sonicdash) |
+| <img src="docs/icons/com.zeptolab.ctr.ads.png" width="32" height="32" alt="Cut the Rope"> | **Cut the Rope** | Juegos destacados | Puzzles de física pulidos y accesibles para chicos de 6 a 7 años. | [Abrir](https://play.google.com/store/apps/details?id=com.zeptolab.ctr.ads) |
+| <img src="docs/icons/com.ea.game.pvzfree_row.png" width="32" height="32" alt="Plants vs. Zombies"> | **Plants vs. Zombies** | Juegos destacados | Clásico de estrategia colorido y divertido. | [Abrir](https://play.google.com/store/apps/details?id=com.ea.game.pvzfree_row) |
+| <img src="docs/icons/com.supercell.brawlstars.png" width="32" height="32" alt="Brawl Stars"> | **Brawl Stars** | Juegos destacados | Partidas rápidas 3v3 de Supercell (mismo estudio de Clash Royale). | [Abrir](https://play.google.com/store/apps/details?id=com.supercell.brawlstars) |
+| <img src="docs/icons/org.khankids.android.png" width="32" height="32" alt="Khan Academy Kids"> | **Khan Academy Kids** | Educativos Play Store | Lectura, lógica y matemáticas con animaciones estilo película; gratis y sin anuncios. | [Abrir](https://play.google.com/store/apps/details?id=org.khankids.android) |
+| <img src="docs/icons/com.duolingo.png" width="32" height="32" alt="Duolingo"> | **Duolingo** | Educativos Play Store | Práctica gamificada de idiomas, matemáticas y música. | [Abrir](https://play.google.com/store/apps/details?id=com.duolingo) |
+
 ## Pack de 45 juegos incluidos
 
 Compilaciones oficiales de F-Droid y F-Droid Archive verificadas para `minSdk <= 26` y `arm64-v8a` (~1.15 GB en total). En **Luanti (Minetest)**, entra a *Contenido > Explorar contenido en línea* e instala **VoxeLibre** para el modo completo tipo Minecraft.
