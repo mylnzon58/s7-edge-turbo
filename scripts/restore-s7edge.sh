@@ -16,6 +16,9 @@ $ADB -s "$SERIAL" shell '
   settings delete global window_animation_scale
   settings delete global transition_animation_scale
   settings delete global animator_duration_scale
+  settings delete global device_idle_constants
+  settings delete global activity_manager_constants
+  settings delete global tcp_default_init_rwnd
   settings put global restricted_device_performance "1, 1"
   settings put global wifi_verbose_logging_enabled 0
   settings put global wifi_scan_always_enabled 1
@@ -38,3 +41,4 @@ for p in $($ADB -s "$SERIAL" shell pm list packages -u | cut -d: -f2 | tr -d '\r
 done
 
 echo "Restauracion completada. Reinicia el dispositivo."
+

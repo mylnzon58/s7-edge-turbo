@@ -4,7 +4,7 @@
 
 # S7 Edge Turbo & Pack de 45 Juegos
 
-Herramientas ADB, optimizador nativo (`S7 Edge Turbo v2.0`) y catálogo de 45 juegos gratuitos y sin anuncios verificados exclusivamente para **Samsung Galaxy S7 Edge (`SM-G935F`, Exynos 8890, Android 8.0 / API 26, ARM64)**.
+Herramientas ADB, optimizador nativo (`S7 Edge Turbo v3.0`) y catálogo de 45 juegos gratuitos y sin anuncios verificados exclusivamente para **Samsung Galaxy S7 Edge (`SM-G935F`, Exynos 8890, Android 8.0 / API 26, ARM64)**.
 
 Catálogo interactivo en GitHub Pages: **https://mylnzon58.github.io/s7-edge-turbo/**
 
@@ -36,7 +36,7 @@ Una vez conectado el S7 Edge por Depuración USB, abre este repositorio en **Ant
 
 ```text
 Tengo un Galaxy S7 Edge (SM-G935F, Android 8.0) conectado por Depuración USB.
-Ejecuta scripts/optimize-s7edge.sh para limpiar bloatware, instalar S7 Edge Turbo v2.0 con sus permisos ADB,
+Ejecuta scripts/optimize-s7edge.sh para limpiar bloatware, instalar S7 Edge Turbo v3.0 con sus permisos ADB,
 y luego ejecuta scripts/install-pack.sh para instalar el pack de 45 juegos verificados con segundo plano restringido.
 ```
 
@@ -63,15 +63,15 @@ Para revertir ajustes y restaurar los paquetes del sistema:
 ./scripts/restore-s7edge.sh
 ```
 
-## Qué incluye S7 Edge Turbo v2.0 (`docs/downloads/S7EdgeTurbo-v2.0.apk`)
+## Qué incluye S7 Edge Turbo v3.0 (`docs/downloads/S7EdgeTurbo-v3.0.apk`)
 
-App nativa de **29 KB** compilada para API 26, sin anuncios ni procesos en segundo plano. Al otorgarle `WRITE_SECURE_SETTINGS` por ADB ejecuta acciones reales desde el teléfono:
+App nativa de **33 KB** compilada para API 26, sin anuncios ni servicios residentes. Al otorgarle `WRITE_SECURE_SETTINGS` por ADB ejecuta acciones reales del sistema:
 
-- Cierre de procesos en segundo plano (preserva sistema, teclado, llamadas, WhatsApp y Family Link).
-- Limpieza de cachés en `/sdcard/Android/data/*/cache`, `code_cache`, `DCIM/.thumbnails` y solicitud de trim de caché al sistema.
-- Re-aplicación de 16 flags nativos de baja latencia Wi-Fi y desbloqueo de recorte de CPU Samsung (`restricted_device_performance=0,0`).
-- Prueba real de ping (`1.1.1.1` / `8.8.8.8`), descarga HTTP en Mbps y aviso si el Wi-Fi está en 2.4 GHz.
-- Selector en vivo de velocidad de animaciones (`0x`, `0.25x`, `0.5x`, `1x`), tiempo de pantalla (`1m`, `2m`, `5m`) y tema Claro / OLED puro (`#000000`).
+- **Quick Settings Tile (`S7 Turbo`):** acceso directo en la barra superior de Android para limpiar RAM, cachés y re-aplicar el perfil OS desde cualquier juego.
+- **Juegos Booster:** detecta los juegos instalados con su ícono y limpia RAM/cachés antes de lanzar cada uno.
+- **Motor OS nativo (21 flags):** Doze agresivo (`device_idle_constants`), tope de 16 procesos zombi (`activity_manager_constants`), ventana TCP `rwnd=60`, baja latencia Wi-Fi y desbloqueo de CPU Samsung (`restricted_device_performance=0,0`).
+- **Diagnóstico real:** frecuencias de CPU Exynos (MHz), temperatura, ping (`1.1.1.1` / `8.8.8.8`) y prueba de descarga HTTP en Mbps.
+- **Controles en vivo:** perfil OS (`Turbo Gaming` / `Equilibrado`), animaciones (`0x` / `0.25x` / `0.5x` / `1x`), apagado de pantalla (`1m` / `2m` / `5m`) y tema Claro / OLED puro (`#000000`).
 
 Para compilar el APK desde cero (requiere JDK 17 y Android SDK build-tools):
 

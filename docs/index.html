@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="icons/s7-edge-turbo.svg">
   <meta name="description" content="Optimizador nativo para Samsung Galaxy S7 Edge (Android 8.0) y catálogo de 45 juegos ARM64 gratuitos sin anuncios listos para instalar vía ADB y Antigravity.">
   <meta property="og:title" content="S7 Edge Turbo — Optimizador y 45 juegos para Galaxy S7 Edge">
-  <meta property="og:description" content="App nativa S7 Edge Turbo v2.0 (29 KB), guía de Depuración USB y 45 juegos verificados para Android 8.0 ARM64.">
+  <meta property="og:description" content="App nativa S7 Edge Turbo v3.0 (33 KB) con Quick Settings Tile, Game Booster, tuning OS y 45 juegos verificados para Android 8.0 ARM64.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -459,7 +459,7 @@
       </div>
       <div class="nav-actions">
         <button id="themeBtn" class="btn btn-secondary btn-small" type="button" title="Cambiar entre tema claro y OLED oscuro">OLED</button>
-        <a class="btn btn-primary btn-small" href="downloads/S7EdgeTurbo-v2.0.apk" download>Descargar APK v2.0</a>
+        <a class="btn btn-primary btn-small" href="downloads/S7EdgeTurbo-v3.0.apk" download>Descargar APK v3.0</a>
       </div>
     </div>
   </header>
@@ -472,7 +472,7 @@
         Conjunto completo para dejar un Galaxy S7 Edge rápido, sin bloatware y con 45 juegos gratuitos y sin anuncios (lectura, matemática, construcción tipo Minecraft, 3D y clásicos). Todo funciona por Depuración USB sin root y es reversible.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="downloads/S7EdgeTurbo-v2.0.apk" download>Descargar S7 Edge Turbo v2.0 (29 KB)</a>
+        <a class="btn btn-primary" href="downloads/S7EdgeTurbo-v3.0.apk" download>Descargar S7 Edge Turbo v3.0 (33 KB)</a>
         <a class="btn btn-secondary" href="#setup">Cómo conectar el S7 Edge</a>
         <a class="btn btn-secondary" href="#catalogo">Ver los 45 juegos</a>
       </div>
@@ -488,7 +488,7 @@
         </div>
         <div class="stat">
           <div class="stat-label">App optimizadora</div>
-          <div class="stat-val tnum">29 KB</div>
+          <div class="stat-val tnum">33 KB</div>
         </div>
         <div class="stat">
           <div class="stat-label">Compatibilidad</div>
@@ -520,7 +520,7 @@
             Recomendamos conectar el S7 Edge por Depuración USB, clonar este repositorio y usar <strong>Antigravity</strong> para ejecutar la optimización, instalar la app con permisos nativos y bajar los 45 juegos sin pasos manuales.
           </p>
           <pre id="agyPrompt">Tengo un Galaxy S7 Edge (SM-G935F, Android 8.0) conectado por Depuración USB.
-Ejecuta scripts/optimize-s7edge.sh para limpiar bloatware, instalar S7 Edge Turbo v2.0 con sus permisos ADB,
+Ejecuta scripts/optimize-s7edge.sh para limpiar bloatware, instalar S7 Edge Turbo v3.0 con sus permisos ADB,
 y luego ejecuta scripts/install-pack.sh para instalar el pack de 45 juegos verificados con segundo plano restringido.</pre>
           <button id="copyPromptBtn" class="btn btn-primary btn-small" type="button">Copiar instrucción para Antigravity</button>
           <p class="note">
@@ -531,16 +531,16 @@ y luego ejecuta scripts/install-pack.sh para instalar el pack de 45 juegos verif
     </section>
 
     <section id="app">
-      <h2>S7 Edge Turbo v2.0 — Qué hace en el teléfono</h2>
-      <p class="sec-sub">Compilada para Android 8.0 sin dependencias externas, sin anuncios y sin servicios en segundo plano.</p>
+      <h2>S7 Edge Turbo v3.0 — Qué hace en el teléfono</h2>
+      <p class="sec-sub">Compilada para Android 8.0 sin dependencias externas, sin anuncios, con Quick Settings Tile nativo y Game Booster.</p>
       <div class="grid-2">
         <div class="panel">
-          <h3>Optimización nativa real</h3>
+          <h3>Motor OS + Juegos Booster</h3>
           <ol class="steps">
-            <li>Cierra procesos y juegos en segundo plano sin tocar WhatsApp, sistema ni control parental.</li>
-            <li>Limpia cachés en <code>Android/data/*/cache</code>, <code>code_cache</code> y miniaturas viejas.</li>
-            <li>Re-aplica 16 flags nativos de baja latencia Wi-Fi y desactiva el recorte de CPU de Samsung.</li>
-            <li>Incluye prueba real de ping (<code>1.1.1.1</code> / <code>8.8.8.8</code>) y descarga HTTP en Mbps.</li>
+            <li>Acceso directo <strong>S7 Turbo</strong> en la barra superior de Ajustes Rápidos para limpiar RAM y cachés desde cualquier juego.</li>
+            <li>Pestaña <strong>Juegos Booster</strong>: detecta tus juegos, libera RAM, limpia cachés y aplica Turbo OS antes de abrir cada uno.</li>
+            <li>Aplica 21 flags nativos: Doze 5x, tope de 16 procesos zombi en RAM, ventana TCP <code>rwnd=60</code> y desbloqueo de CPU Samsung.</li>
+            <li>Prueba real de ping (<code>1.1.1.1</code> / <code>8.8.8.8</code>), descarga HTTP en Mbps y monitor vivo de CPU (MHz) y temperatura.</li>
           </ol>
         </div>
         <div class="panel">
@@ -548,7 +548,7 @@ y luego ejecuta scripts/install-pack.sh para instalar el pack de 45 juegos verif
           <p class="note" style="margin-top:0">
             Si instalas el APK manualmente sin el script, otorga el permiso nativo desde la PC con:
           </p>
-          <pre id="adbCmd">adb install -r -g S7EdgeTurbo-v2.0.apk
+          <pre id="adbCmd">adb install -r -g S7EdgeTurbo-v3.0.apk
 adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS</pre>
           <button id="copyAdbBtn" class="btn btn-secondary btn-small" type="button">Copiar comandos ADB</button>
         </div>

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Compila S7 Edge Turbo v2.0 sin Gradle usando JDK + Android SDK build-tools
+# Compila S7 Edge Turbo v3.0 sin Gradle usando JDK + Android SDK build-tools
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$ROOT/build"
 SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
@@ -27,6 +27,8 @@ javac -source 1.8 -target 1.8 \
   -classpath "$PLATFORM" \
   -d "$BUILD/obj" \
   "$BUILD/gen/com/s7edge/turbo/R.java" \
+  "$ROOT/src/com/s7edge/turbo/TurboEngine.java" \
+  "$ROOT/src/com/s7edge/turbo/TurboTileService.java" \
   "$ROOT/src/com/s7edge/turbo/MainActivity.java"
 
 (cd "$BUILD/obj" && "$BT/d8" --min-api 26 --lib "$PLATFORM" --output "$BUILD/dex" com/s7edge/turbo/*.class)
@@ -39,9 +41,11 @@ if [ ! -f "$KEYSTORE" ]; then
 fi
 
 mkdir -p "$ROOT/../docs/downloads"
+OUT_APK="$ROOT/../docs/downloads/S7EdgeTurbo-v3.0.apk"
 "$BT/apksigner" sign --ks "$KEYSTORE" --ks-key-alias s7turbo \
   --ks-pass "pass:$KEY_PASS" --key-pass "pass:$KEY_PASS" \
-  --out "$ROOT/../docs/downloads/S7EdgeTurbo-v2.0.apk" "$BUILD/app-aligned.apk"
+  --out "$OUT_APK" "$BUILD/app-aligned.apk"
+rm -f "$OUT_APK.idsig"
 
-"$BT/apksigner" verify "$ROOT/../docs/downloads/S7EdgeTurbo-v2.0.apk"
-ls -lh "$ROOT/../docs/downloads/S7EdgeTurbo-v2.0.apk"
+"$BT/apksigner" verify "$OUT_APK"
+ls -lh "$OUT_APK"

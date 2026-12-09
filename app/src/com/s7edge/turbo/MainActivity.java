@@ -1,7 +1,6 @@
 package com.s7edge.turbo;
 
 import android.app.Activity;
-import android.app.ActivityManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -10,38 +9,34 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.BatteryManager;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.StatFs;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.text.format.Formatter;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.lang.reflect.Method;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -53,12 +48,10 @@ public class MainActivity extends Activity {
 
     private static final String PREFS_NAME = "s7_edge_turbo_prefs";
     private static final String KEY_DARK = "oled_dark";
-    private static final String ADB_GRANT_CMD =
-            "adb shell pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS";
 
-    // Dual palette: Light default & Pure OLED Dark
     private int cCanvas, cSurface, cTrack, cHairline, cTextPrimary, cTextSecondary, cAccent, cOk, cWarn;
-    private boolean isDark = true; // OLED pure black default for Galaxy S7 Edge Super AMOLED
+    private boolean isDark = true;
+    private int activeTab = 0; // 0 = Motor OS, 1 = Juegos Booster
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -71,28 +64,32 @@ public class MainActivity extends Activity {
     private TextView tvWifiValue, tvWifiSub;
     private TextView tvTempValue, tvTempSub;
     private TextView tvLog;
-    private Button btnOptimizeAll, btnWifiTurbo, btnQuickClean, btnThemeToggle, btnSystemStorage;
+    private Button btnOptimizeAll, btnWifiTurbo, btnQuickClean, btnThemeToggle;
+    private Button btnTabOs, btnTabGames;
     private Button btnAnim0, btnAnim025, btnAnim05, btnAnim1;
     private Button btnTo1m, btnTo2m, btnTo5m;
+    private Button btnOsTurbo, btnOsBalanced;
+    private LinearLayout panelOs, panelGames, gamesListContainer;
     private ProgressBar pbBusy;
 
     private volatile boolean isRunning = false;
-    private String lastLogText = "Listo. Pulsa Optimizar todo para limpiar RAM, cachés, re-aplicar ajustes nativos y medir tu red.";
+    private String lastLogText = "Listo. Pulsa Optimizar todo ahora o usa el acceso S7 Turbo en la barra superior desde cualquier juego.";
 
-    private static final Set<String> KEEP_ALIVE_PKGS = new HashSet<>(Arrays.asList(
-            "com.s7edge.turbo",
-            "android",
-            "com.android.systemui",
-            "com.sec.android.app.launcher",
-            "com.sec.android.inputmethod",
-            "com.android.phone",
-            "com.android.settings",
-            "com.google.android.gms",
-            "com.google.android.gsf",
-            "com.google.android.apps.kids.familylinkhelper",
-            "com.google.android.apps.kids.familylinkmanager",
-            "com.whatsapp"
-    ));
+    private static final Set<String> NON_GAME_3P = new HashSet<>();
+    static {
+        NON_GAME_3P.add("com.s7edge.turbo");
+        NON_GAME_3P.add("com.elon.s7turbo");
+        NON_GAME_3P.add("com.google.android.apps.kids.familylinkhelper");
+        NON_GAME_3P.add("com.google.android.apps.kids.familylinkmanager");
+        NON_GAME_3P.add("com.google.android.calculator");
+        NON_GAME_3P.add("com.google.android.verifier");
+        NON_GAME_3P.add("com.google.ar.core");
+        NON_GAME_3P.add("com.whatsapp");
+        NON_GAME_3P.add("com.facebook.katana");
+        NON_GAME_3P.add("com.instagram.android");
+        NON_GAME_3P.add("com.microsoft.skydrive");
+        NON_GAME_3P.add("de.mdiener.rain.usa");
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -108,8 +105,7 @@ public class MainActivity extends Activity {
         super.onResume();
         if (!isRunning) {
             refreshDashboard();
-            highlightCurrentAnimButton();
-            highlightCurrentTimeoutButton();
+            highlightControls();
         }
     }
 
@@ -158,8 +154,9 @@ public class MainActivity extends Activity {
         setContentView(buildUI());
         tvLog.setText(lastLogText);
         refreshDashboard();
-        highlightCurrentAnimButton();
-        highlightCurrentTimeoutButton();
+        highlightControls();
+        updateTabVisibility();
+        if (activeTab == 1) populateGamesGrid();
     }
 
     private int dp(int v) {
@@ -171,9 +168,7 @@ public class MainActivity extends Activity {
         GradientDrawable d = new GradientDrawable();
         d.setColor(fill);
         d.setCornerRadius(dp(radiusDp));
-        if (stroke != 0) {
-            d.setStroke(dp(1), stroke);
-        }
+        if (stroke != 0) d.setStroke(dp(1), stroke);
         return d;
     }
 
@@ -184,14 +179,14 @@ public class MainActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(16), dp(16), dp(16), dp(24));
+        root.setPadding(dp(16), dp(14), dp(16), dp(24));
         scroll.addView(root);
 
         // Header
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(0, 0, 0, dp(14));
+        header.setPadding(0, 0, 0, dp(12));
 
         LinearLayout titleCol = new LinearLayout(this);
         titleCol.setOrientation(LinearLayout.VERTICAL);
@@ -205,7 +200,7 @@ public class MainActivity extends Activity {
         titleCol.addView(tvTitle);
 
         TextView tvSubtitle = new TextView(this);
-        tvSubtitle.setText("v2.0 • Android 8.0 • SM-G935F");
+        tvSubtitle.setText("v3.0 • Motor OS + Game Booster");
         tvSubtitle.setTextColor(cTextSecondary);
         tvSubtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         titleCol.addView(tvSubtitle);
@@ -217,7 +212,7 @@ public class MainActivity extends Activity {
         btnThemeToggle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         btnThemeToggle.setAllCaps(false);
         btnThemeToggle.setBackground(roundBox(cSurface, cHairline, 10));
-        LinearLayout.LayoutParams themeLp = new LinearLayout.LayoutParams(dp(64), dp(36));
+        LinearLayout.LayoutParams themeLp = new LinearLayout.LayoutParams(dp(60), dp(36));
         themeLp.rightMargin = dp(8);
         btnThemeToggle.setLayoutParams(themeLp);
         btnThemeToggle.setPadding(0, 0, 0, 0);
@@ -230,27 +225,46 @@ public class MainActivity extends Activity {
         header.addView(btnThemeToggle);
 
         tvStatusBadge = new TextView(this);
-        tvStatusBadge.setText("NATIVO OK");
+        tvStatusBadge.setText("OS OK");
         tvStatusBadge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         tvStatusBadge.setTypeface(Typeface.DEFAULT_BOLD);
         tvStatusBadge.setPadding(dp(10), dp(6), dp(10), dp(6));
         tvStatusBadge.setOnClickListener(v -> {
-            if (!hasSecureSettingsPerm()) {
+            if (!TurboEngine.hasSecureSettingsPerm(this)) {
                 ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                if (cm != null) {
-                    cm.setPrimaryClip(ClipData.newPlainText("adb", ADB_GRANT_CMD));
-                }
-                setLog("Permiso nativo pendiente. Ejecuta desde tu PC:\n" + ADB_GRANT_CMD + "\n(Comando copiado al portapapeles)");
+                if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("adb", TurboEngine.ADB_GRANT_CMD));
+                setLog("Permiso nativo pendiente. Ejecuta desde PC:\n" + TurboEngine.ADB_GRANT_CMD + "\n(Copiado)");
                 Toast.makeText(this, "Comando ADB copiado", Toast.LENGTH_SHORT).show();
             } else {
                 refreshDashboard();
-                Toast.makeText(this, "Permisos nativos activos", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Motor OS nativo activo", Toast.LENGTH_SHORT).show();
             }
         });
         header.addView(tvStatusBadge);
         root.addView(header);
 
-        // Metrics Row 1: RAM & Storage
+        // Segmented Tabs (Motor OS | Juegos Booster)
+        LinearLayout tabTrack = new LinearLayout(this);
+        tabTrack.setOrientation(LinearLayout.HORIZONTAL);
+        tabTrack.setBackground(roundBox(cTrack, 0, 12));
+        tabTrack.setPadding(dp(4), dp(4), dp(4), dp(4));
+        LinearLayout.LayoutParams tabTrackLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        tabTrackLp.bottomMargin = dp(12);
+        tabTrack.setLayoutParams(tabTrackLp);
+
+        btnTabOs = makeSegmentTab("Motor OS");
+        btnTabGames = makeSegmentTab("Juegos Booster");
+        addEqualRow(tabTrack, btnTabOs, btnTabGames);
+        btnTabOs.setOnClickListener(v -> { activeTab = 0; updateTabVisibility(); });
+        btnTabGames.setOnClickListener(v -> { activeTab = 1; updateTabVisibility(); populateGamesGrid(); });
+        root.addView(tabTrack);
+
+        // ================= TAB 0: MOTOR OS =================
+        panelOs = new LinearLayout(this);
+        panelOs.setOrientation(LinearLayout.VERTICAL);
+
+        // Metrics Row 1
         LinearLayout row1 = new LinearLayout(this);
         row1.setOrientation(LinearLayout.HORIZONTAL);
         row1.setPadding(0, 0, 0, dp(10));
@@ -274,9 +288,9 @@ public class MainActivity extends Activity {
         lpRight.leftMargin = dp(5);
         cardStorage.setLayoutParams(lpRight);
         row1.addView(cardStorage);
-        root.addView(row1);
+        panelOs.addView(row1);
 
-        // Metrics Row 2: Wi-Fi & Thermal/CPU
+        // Metrics Row 2
         LinearLayout row2 = new LinearLayout(this);
         row2.setOrientation(LinearLayout.HORIZONTAL);
         row2.setPadding(0, 0, 0, dp(14));
@@ -292,9 +306,9 @@ public class MainActivity extends Activity {
         tvTempSub = (TextView) cardTemp.getChildAt(2);
         cardTemp.setLayoutParams(lpRight);
         row2.addView(cardTemp);
-        root.addView(row2);
+        panelOs.addView(row2);
 
-        // Primary CTA (Hick's law: single unmistakable primary button)
+        // Primary CTA
         btnOptimizeAll = new Button(this);
         btnOptimizeAll.setText("Optimizar todo ahora");
         btnOptimizeAll.setTextColor(0xFFFFFFFF);
@@ -307,7 +321,7 @@ public class MainActivity extends Activity {
         mainBtnLp.bottomMargin = dp(10);
         btnOptimizeAll.setLayoutParams(mainBtnLp);
         btnOptimizeAll.setOnClickListener(v -> runFullOptimization());
-        root.addView(btnOptimizeAll);
+        panelOs.addView(btnOptimizeAll);
 
         // Secondary Actions
         LinearLayout actRow = new LinearLayout(this);
@@ -326,9 +340,9 @@ public class MainActivity extends Activity {
         btnQuickClean.setLayoutParams(lpRight);
         btnQuickClean.setOnClickListener(v -> runQuickCleanOnly());
         actRow.addView(btnQuickClean);
-        root.addView(actRow);
+        panelOs.addView(actRow);
 
-        // Controls Card: Animations + Screen Timeout
+        // OS Tuning Card
         LinearLayout ctrlCard = new LinearLayout(this);
         ctrlCard.setOrientation(LinearLayout.VERTICAL);
         ctrlCard.setBackground(roundBox(cSurface, cHairline, 14));
@@ -337,6 +351,26 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         ctrlCardLp.bottomMargin = dp(12);
         ctrlCard.setLayoutParams(ctrlCardLp);
+
+        ctrlCard.addView(makeSectionLabel("Perfil nativo del OS (Doze + RAM + TCP)"));
+        LinearLayout osRow = new LinearLayout(this);
+        osRow.setOrientation(LinearLayout.HORIZONTAL);
+        osRow.setPadding(0, 0, 0, dp(10));
+        btnOsTurbo = makeChipButton("Turbo Gaming");
+        btnOsBalanced = makeChipButton("Equilibrado");
+        addEqualRow(osRow, btnOsTurbo, btnOsBalanced);
+        btnOsTurbo.setOnClickListener(v -> {
+            int n = TurboEngine.applyNativeOsTurbo(this, true);
+            highlightControls();
+            setLog(n >= 0 ? "Perfil Turbo OS activo: Doze 5x, tope 16 apps zombi y TCP rwnd=60."
+                          : "Falta permiso ADB WRITE_SECURE_SETTINGS.");
+        });
+        btnOsBalanced.setOnClickListener(v -> {
+            TurboEngine.setBalancedOsProfile(this);
+            highlightControls();
+            setLog("Perfil OS cambiado a valores equilibrados.");
+        });
+        ctrlCard.addView(osRow);
 
         ctrlCard.addView(makeSectionLabel("Velocidad de animaciones"));
         LinearLayout animRow = new LinearLayout(this);
@@ -364,9 +398,9 @@ public class MainActivity extends Activity {
         btnTo2m.setOnClickListener(v -> setScreenTimeout(120000, "2 min"));
         btnTo5m.setOnClickListener(v -> setScreenTimeout(300000, "5 min"));
         ctrlCard.addView(toRow);
-        root.addView(ctrlCard);
+        panelOs.addView(ctrlCard);
 
-        // Busy indicator
+        // Busy bar
         pbBusy = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         pbBusy.setIndeterminate(true);
         pbBusy.setVisibility(View.GONE);
@@ -374,9 +408,9 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(6));
         busyLp.bottomMargin = dp(8);
         pbBusy.setLayoutParams(busyLp);
-        root.addView(pbBusy);
+        panelOs.addView(pbBusy);
 
-        // Live Report Card
+        // Live Report
         LinearLayout logCard = new LinearLayout(this);
         logCard.setOrientation(LinearLayout.VERTICAL);
         logCard.setBackground(roundBox(cSurface, cHairline, 14));
@@ -394,27 +428,171 @@ public class MainActivity extends Activity {
         tvLog.setFontFeatureSettings("tnum");
         tvLog.setLineSpacing(dp(2), 1.0f);
         logCard.addView(tvLog);
-        root.addView(logCard);
+        panelOs.addView(logCard);
 
-        // System Storage Shortcut
-        btnSystemStorage = new Button(this);
-        btnSystemStorage.setText("Abrir almacenamiento del sistema");
-        btnSystemStorage.setTextColor(cTextSecondary);
-        btnSystemStorage.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        btnSystemStorage.setAllCaps(false);
-        btnSystemStorage.setBackground(roundBox(cSurface, cHairline, 12));
-        btnSystemStorage.setLayoutParams(new LinearLayout.LayoutParams(
+        Button btnSysStorage = new Button(this);
+        btnSysStorage.setText("Abrir almacenamiento del sistema");
+        btnSysStorage.setTextColor(cTextSecondary);
+        btnSysStorage.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        btnSysStorage.setAllCaps(false);
+        btnSysStorage.setBackground(roundBox(cSurface, cHairline, 12));
+        btnSysStorage.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(46)));
-        btnSystemStorage.setOnClickListener(v -> {
-            try {
-                startActivity(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
-            } catch (Exception e) {
-                startActivity(new Intent(Settings.ACTION_SETTINGS));
-            }
+        btnSysStorage.setOnClickListener(v -> {
+            try { startActivity(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)); }
+            catch (Exception e) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
         });
-        root.addView(btnSystemStorage);
+        panelOs.addView(btnSysStorage);
+        root.addView(panelOs);
+
+        // ================= TAB 1: JUEGOS BOOSTER =================
+        panelGames = new LinearLayout(this);
+        panelGames.setOrientation(LinearLayout.VERTICAL);
+
+        TextView tvGamesNote = new TextView(this);
+        tvGamesNote.setText("Toca cualquier juego para liberar RAM, limpiar cachés, activar Turbo OS y abrirlo al instante.");
+        tvGamesNote.setTextColor(cTextSecondary);
+        tvGamesNote.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        tvGamesNote.setPadding(0, 0, 0, dp(12));
+        panelGames.addView(tvGamesNote);
+
+        gamesListContainer = new LinearLayout(this);
+        gamesListContainer.setOrientation(LinearLayout.VERTICAL);
+        panelGames.addView(gamesListContainer);
+        root.addView(panelGames);
 
         return scroll;
+    }
+
+    private void updateTabVisibility() {
+        panelOs.setVisibility(activeTab == 0 ? View.VISIBLE : View.GONE);
+        panelGames.setVisibility(activeTab == 1 ? View.VISIBLE : View.GONE);
+        styleSegment(btnTabOs, activeTab == 0);
+        styleSegment(btnTabGames, activeTab == 1);
+    }
+
+    private Button makeSegmentTab(String text) {
+        Button b = new Button(this);
+        b.setText(text);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setAllCaps(false);
+        b.setPadding(0, 0, 0, 0);
+        return b;
+    }
+
+    private void styleSegment(Button b, boolean active) {
+        if (active) {
+            b.setBackground(roundBox(cSurface, 0, 9));
+            b.setTextColor(cTextPrimary);
+        } else {
+            b.setBackgroundColor(0x00000000);
+            b.setTextColor(cTextSecondary);
+        }
+    }
+
+    private void populateGamesGrid() {
+        gamesListContainer.removeAllViews();
+        PackageManager pm = getPackageManager();
+        Intent mainIntent = new Intent(Intent.ACTION_MAIN, null);
+        mainIntent.addCategory(Intent.CATEGORY_LAUNCHER);
+        List<ResolveInfo> resolved = pm.queryIntentActivities(mainIntent, 0);
+
+        List<ResolveInfo> games = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        for (ResolveInfo ri : resolved) {
+            String pkg = ri.activityInfo.packageName;
+            if (seen.contains(pkg) || NON_GAME_3P.contains(pkg)) continue;
+            ApplicationInfo ai = ri.activityInfo.applicationInfo;
+            boolean isUserApp = (ai.flags & ApplicationInfo.FLAG_SYSTEM) == 0;
+            boolean isGameFlag = (ai.flags & ApplicationInfo.FLAG_IS_GAME) != 0
+                    || ai.category == ApplicationInfo.CATEGORY_GAME;
+            if (isUserApp || isGameFlag) {
+                seen.add(pkg);
+                games.add(ri);
+            }
+        }
+        Collections.sort(games, Comparator.comparing(ri -> ri.loadLabel(pm).toString().toLowerCase(Locale.ROOT)));
+
+        int cols = 3;
+        LinearLayout currentRow = null;
+        for (int i = 0; i < games.size(); i++) {
+            if (i % cols == 0) {
+                currentRow = new LinearLayout(this);
+                currentRow.setOrientation(LinearLayout.HORIZONTAL);
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                rlp.bottomMargin = dp(8);
+                currentRow.setLayoutParams(rlp);
+                gamesListContainer.addView(currentRow);
+            }
+            ResolveInfo ri = games.get(i);
+            String pkg = ri.activityInfo.packageName;
+            String label = ri.loadLabel(pm).toString();
+            Drawable icon = ri.loadIcon(pm);
+
+            LinearLayout tile = new LinearLayout(this);
+            tile.setOrientation(LinearLayout.VERTICAL);
+            tile.setGravity(Gravity.CENTER_HORIZONTAL);
+            tile.setBackground(roundBox(cSurface, cHairline, 12));
+            tile.setPadding(dp(8), dp(12), dp(8), dp(10));
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f);
+            if (i % cols != cols - 1) tlp.rightMargin = dp(8);
+            tile.setLayoutParams(tlp);
+
+            ImageView iv = new ImageView(this);
+            iv.setImageDrawable(icon);
+            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(48), dp(48));
+            ilp.bottomMargin = dp(6);
+            iv.setLayoutParams(ilp);
+            tile.addView(iv);
+
+            TextView tv = new TextView(this);
+            tv.setText(label);
+            tv.setTextColor(cTextPrimary);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            tv.setMaxLines(2);
+            tv.setEllipsize(TextUtils.TruncateAt.END);
+            tv.setGravity(Gravity.CENTER);
+            tile.addView(tv);
+
+            tile.setOnClickListener(v -> boostAndLaunchGame(pkg, label));
+            currentRow.addView(tile);
+        }
+
+        // Fill trailing empty slots for symmetry
+        if (currentRow != null && games.size() % cols != 0) {
+            int rem = cols - (games.size() % cols);
+            for (int r = 0; r < rem; r++) {
+                View spacer = new View(this);
+                LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, dp(1), 1f);
+                if (r < rem - 1) slp.rightMargin = dp(8);
+                spacer.setLayoutParams(slp);
+                currentRow.addView(spacer);
+            }
+        }
+    }
+
+    private void boostAndLaunchGame(String pkg, String label) {
+        Toast.makeText(this, "Optimizando para " + label + "...", Toast.LENGTH_SHORT).show();
+        executor.execute(() -> {
+            long before = TurboEngine.readMemInfoKb()[0] / 1024;
+            TurboEngine.killBackgroundApps(this, pkg);
+            TurboEngine.cleanCachesAndJunk(this);
+            TurboEngine.applyNativeOsTurbo(this, true);
+            long after = TurboEngine.readMemInfoKb()[0] / 1024;
+            long diff = after - before;
+
+            mainHandler.post(() -> {
+                String msg = label + " · " + after + " MB RAM libres" + (diff > 0 ? " (+" + diff + " MB)" : "");
+                Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_SHORT).show();
+                Intent launch = getPackageManager().getLaunchIntentForPackage(pkg);
+                if (launch != null) {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(launch);
+                }
+            });
+        });
     }
 
     private TextView makeSectionLabel(String title) {
@@ -429,7 +607,7 @@ public class MainActivity extends Activity {
 
     private void addEqualRow(LinearLayout row, Button... buttons) {
         for (int i = 0; i < buttons.length; i++) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(42), 1f);
             if (i < buttons.length - 1) lp.rightMargin = dp(6);
             buttons[i].setLayoutParams(lp);
             row.addView(buttons[i]);
@@ -464,7 +642,6 @@ public class MainActivity extends Activity {
         tSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         tSub.setFontFeatureSettings("tnum");
         card.addView(tSub);
-
         return card;
     }
 
@@ -505,11 +682,6 @@ public class MainActivity extends Activity {
         return b;
     }
 
-    private boolean hasSecureSettingsPerm() {
-        return checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS")
-                == PackageManager.PERMISSION_GRANTED;
-    }
-
     private void setBusy(boolean busy) {
         isRunning = busy;
         mainHandler.post(() -> {
@@ -533,57 +705,10 @@ public class MainActivity extends Activity {
         mainHandler.post(() -> tvLog.append("\n" + line));
     }
 
-    private long[] readMemInfoKb() {
-        long total = 0, avail = 0;
-        try (BufferedReader br = new BufferedReader(new FileReader("/proc/meminfo"))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                if (line.startsWith("MemTotal:")) total = parseKb(line);
-                else if (line.startsWith("MemAvailable:")) avail = parseKb(line);
-                if (total > 0 && avail > 0) break;
-            }
-        } catch (Exception ignored) {
-        }
-        return new long[]{avail, total};
-    }
-
-    private long parseKb(String line) {
-        String[] parts = line.trim().split("\\s+");
-        if (parts.length >= 2) {
-            try { return Long.parseLong(parts[1]); } catch (NumberFormatException ignored) {}
-        }
-        return 0;
-    }
-
-    private long[] readStorageBytes() {
-        StatFs sf = new StatFs(Environment.getDataDirectory().getPath());
-        return new long[]{sf.getAvailableBytes(), sf.getTotalBytes()};
-    }
-
-    private String readCpuMhzSummary() {
-        String little = readFreqMhz("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq");
-        String big = readFreqMhz("/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq");
-        if (little != null && big != null) return little + "/" + big + " MHz";
-        if (little != null) return little + " MHz";
-        return null;
-    }
-
-    private String readFreqMhz(String path) {
-        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
-            String s = br.readLine();
-            if (s != null) {
-                long khz = Long.parseLong(s.trim());
-                return String.valueOf(khz / 1000);
-            }
-        } catch (Exception ignored) {
-        }
-        return null;
-    }
-
     private void refreshDashboard() {
-        boolean secure = hasSecureSettingsPerm();
+        boolean secure = TurboEngine.hasSecureSettingsPerm(this);
         if (secure) {
-            tvStatusBadge.setText("NATIVO OK");
+            tvStatusBadge.setText("OS OK");
             tvStatusBadge.setBackground(roundBox(cSurface, cOk, 18));
             tvStatusBadge.setTextColor(cOk);
         } else {
@@ -592,8 +717,7 @@ public class MainActivity extends Activity {
             tvStatusBadge.setTextColor(cWarn);
         }
 
-        // RAM
-        long[] mem = readMemInfoKb();
+        long[] mem = TurboEngine.readMemInfoKb();
         long availMb = mem[0] / 1024;
         long totalMb = Math.max(1, mem[1] / 1024);
         int usedPct = (int) (100 - (availMb * 100 / totalMb));
@@ -601,8 +725,7 @@ public class MainActivity extends Activity {
         tvRamSub.setText("En uso " + usedPct + "% de " + totalMb + " MB");
         pbRam.setProgress(usedPct);
 
-        // Storage
-        long[] st = readStorageBytes();
+        long[] st = TurboEngine.readStorageBytes();
         double availGb = st[0] / (1024.0 * 1024.0 * 1024.0);
         double totalGb = Math.max(0.1, st[1] / (1024.0 * 1024.0 * 1024.0));
         int stUsedPct = (int) (100 - (availGb * 100.0 / totalGb));
@@ -610,7 +733,6 @@ public class MainActivity extends Activity {
         tvStorageSub.setText("Usado " + stUsedPct + "% de " + String.format(Locale.US, "%.1f GB", totalGb));
         pbStorage.setProgress(stUsedPct);
 
-        // Wi-Fi
         WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         if (wm != null && wm.isWifiEnabled()) {
             WifiInfo wi = wm.getConnectionInfo();
@@ -625,7 +747,6 @@ public class MainActivity extends Activity {
             tvWifiSub.setText("Activa el Wi-Fi");
         }
 
-        // Battery / Thermal / CPU
         Intent bat = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         if (bat != null) {
             int level = bat.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
@@ -633,31 +754,30 @@ public class MainActivity extends Activity {
             int tempTenths = bat.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0);
             int pct = scale > 0 ? (level * 100 / scale) : level;
             double tempC = tempTenths / 10.0;
-            String cpu = readCpuMhzSummary();
+            String cpu = TurboEngine.readCpuMhzSummary();
             tvTempValue.setText(String.format(Locale.US, "%.1f °C", tempC));
             tvTempSub.setText(cpu != null ? (pct + "% • " + cpu) : ("Batería " + pct + "%"));
         }
     }
 
-    private void highlightCurrentAnimButton() {
+    private void highlightControls() {
+        boolean agg = TurboEngine.isAggressiveOsActive(this);
+        styleChip(btnOsTurbo, agg);
+        styleChip(btnOsBalanced, !agg);
+
         String val = "0.25";
         try {
             String cur = Settings.Global.getString(getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE);
             if (cur != null) val = cur;
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) {}
         styleChip(btnAnim0, val.startsWith("0.0") || val.equals("0"));
         styleChip(btnAnim025, val.startsWith("0.25"));
         styleChip(btnAnim05, val.startsWith("0.5"));
         styleChip(btnAnim1, val.startsWith("1"));
-    }
 
-    private void highlightCurrentTimeoutButton() {
         int ms = 300000;
-        try {
-            ms = Settings.System.getInt(getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, 300000);
-        } catch (Exception ignored) {
-        }
+        try { ms = Settings.System.getInt(getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, 300000); }
+        catch (Exception ignored) {}
         styleChip(btnTo1m, ms <= 60000);
         styleChip(btnTo2m, ms > 60000 && ms <= 120000);
         styleChip(btnTo5m, ms > 120000);
@@ -674,15 +794,15 @@ public class MainActivity extends Activity {
     }
 
     private void setAnimationSpeed(String scale) {
-        if (!hasSecureSettingsPerm()) {
-            setLog("Falta permiso WRITE_SECURE_SETTINGS.\nEjecuta:\n" + ADB_GRANT_CMD);
+        if (!TurboEngine.hasSecureSettingsPerm(this)) {
+            setLog("Falta permiso WRITE_SECURE_SETTINGS.\nEjecuta:\n" + TurboEngine.ADB_GRANT_CMD);
             return;
         }
         try {
             Settings.Global.putString(getContentResolver(), Settings.Global.WINDOW_ANIMATION_SCALE, scale);
             Settings.Global.putString(getContentResolver(), Settings.Global.TRANSITION_ANIMATION_SCALE, scale);
             Settings.Global.putString(getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, scale);
-            highlightCurrentAnimButton();
+            highlightControls();
             setLog("Animaciones fijadas en " + scale + "x.");
         } catch (Exception e) {
             setLog("Error al aplicar animaciones: " + e.getMessage());
@@ -692,172 +812,10 @@ public class MainActivity extends Activity {
     private void setScreenTimeout(int ms, String label) {
         try {
             Settings.System.putInt(getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, ms);
-            highlightCurrentTimeoutButton();
+            highlightControls();
             setLog("Apagado de pantalla ajustado a " + label + ".");
         } catch (Exception e) {
-            setLog("Activa permiso de modificar ajustes o otorga WRITE_SETTINGS por ADB.");
-        }
-    }
-
-    private int killBackgroundApps() {
-        ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
-        if (am == null) return 0;
-        PackageManager pm = getPackageManager();
-        List<ApplicationInfo> apps = pm.getInstalledApplications(0);
-        int count = 0;
-        for (ApplicationInfo ai : apps) {
-            String pkg = ai.packageName;
-            if (KEEP_ALIVE_PKGS.contains(pkg)) continue;
-            if ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 &&
-                    (pkg.startsWith("com.android.providers.") || pkg.startsWith("com.sec.ims"))) {
-                continue;
-            }
-            try {
-                am.killBackgroundProcesses(pkg);
-                count++;
-            } catch (Exception ignored) {
-            }
-        }
-        System.gc();
-        return count;
-    }
-
-    private long[] cleanCachesAndJunk() {
-        long bytesFreed = 0;
-        long filesDeleted = 0;
-
-        File androidData = new File(Environment.getExternalStorageDirectory(), "Android/data");
-        if (androidData.exists() && androidData.isDirectory()) {
-            File[] pkgDirs = androidData.listFiles();
-            if (pkgDirs != null) {
-                for (File pkgDir : pkgDirs) {
-                    if (!pkgDir.isDirectory()) continue;
-                    long[] r1 = deleteDirContents(new File(pkgDir, "cache"));
-                    bytesFreed += r1[0];
-                    filesDeleted += r1[1];
-                    long[] r2 = deleteDirContents(new File(pkgDir, "code_cache"));
-                    bytesFreed += r2[0];
-                    filesDeleted += r2[1];
-                }
-            }
-        }
-
-        File thumbs = new File(Environment.getExternalStorageDirectory(), "DCIM/.thumbnails");
-        if (thumbs.exists() && thumbs.isDirectory()) {
-            long[] r3 = deleteDirContents(thumbs);
-            bytesFreed += r3[0];
-            filesDeleted += r3[1];
-        }
-
-        long[] r4 = deleteDirContents(getCacheDir());
-        bytesFreed += r4[0];
-        filesDeleted += r4[1];
-
-        try {
-            PackageManager pm = getPackageManager();
-            Method m = pm.getClass().getMethod("freeStorageAndNotify", long.class,
-                    Class.forName("android.content.pm.IPackageDataObserver"));
-            m.invoke(pm, Long.MAX_VALUE, null);
-        } catch (Exception ignored) {
-        }
-
-        return new long[]{bytesFreed, filesDeleted};
-    }
-
-    private long[] deleteDirContents(File dir) {
-        long bytes = 0;
-        long files = 0;
-        if (dir == null || !dir.exists() || !dir.isDirectory()) return new long[]{0, 0};
-        File[] children = dir.listFiles();
-        if (children == null) return new long[]{0, 0};
-        for (File f : children) {
-            if (f.isDirectory()) {
-                long[] sub = deleteDirContents(f);
-                bytes += sub[0];
-                files += sub[1];
-                f.delete();
-            } else {
-                long len = f.length();
-                if (f.delete()) {
-                    bytes += len;
-                    files++;
-                }
-            }
-        }
-        return new long[]{bytes, files};
-    }
-
-    private int applyNativeTurboSettings() {
-        if (!hasSecureSettingsPerm()) return -1;
-        int applied = 0;
-        try {
-            Settings.Global.putInt(getContentResolver(), "wifi_verbose_logging_enabled", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "wifi_scan_always_enabled", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "ble_scan_always_enabled", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "wifi_wakeup_enabled", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "wifi_networks_available_notification_on", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "wifi_sleep_policy", 2); applied++;
-            Settings.Global.putInt(getContentResolver(), "wifi_watchdog_poor_network_test_enabled", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "mobile_data_always_on", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "network_recommendations_enabled", 0); applied++;
-
-            Settings.Global.putString(getContentResolver(), "restricted_device_performance", "0, 0"); applied++;
-            Settings.Global.putInt(getContentResolver(), "send_action_app_error", 0); applied++;
-            Settings.Secure.putInt(getContentResolver(), "send_action_app_error", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "activity_starts_logging_enabled", 0); applied++;
-            Settings.Global.putInt(getContentResolver(), "app_standby_enabled", 1); applied++;
-            Settings.Secure.putInt(getContentResolver(), "long_press_timeout", 300); applied++;
-            Settings.Global.putInt(getContentResolver(), "edge_enable", 0); applied++;
-        } catch (Exception ignored) {
-        }
-        return applied;
-    }
-
-    private String pingHost(String host) {
-        try {
-            Process p = Runtime.getRuntime().exec(new String[]{"/system/bin/ping", "-c", "3", "-W", "2", host});
-            BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()));
-            String line;
-            String rtt = null;
-            while ((line = br.readLine()) != null) {
-                if (line.contains("rtt") || line.contains("avg")) {
-                    int eq = line.indexOf('=');
-                    if (eq > 0) {
-                        String[] parts = line.substring(eq + 1).trim().split("/");
-                        if (parts.length >= 2) rtt = parts[1] + " ms";
-                    }
-                }
-            }
-            p.waitFor();
-            return rtt != null ? rtt : "sin respuesta";
-        } catch (Exception e) {
-            return "error";
-        }
-    }
-
-    private String runQuickDownloadTestMbps() {
-        HttpURLConnection conn = null;
-        try {
-            URL url = new URL("https://speed.cloudflare.com/__down?bytes=2000000");
-            conn = (HttpURLConnection) url.openConnection();
-            conn.setConnectTimeout(5000);
-            conn.setReadTimeout(8000);
-            conn.setRequestProperty("Cache-Control", "no-cache");
-            long start = System.nanoTime();
-            long total = 0;
-            byte[] buf = new byte[16384];
-            try (InputStream is = conn.getInputStream()) {
-                int n;
-                while ((n = is.read(buf)) != -1) total += n;
-            }
-            double secs = (System.nanoTime() - start) / 1e9;
-            if (secs <= 0 || total == 0) return "N/D";
-            double mbps = (total * 8.0) / (secs * 1_000_000.0);
-            return String.format(Locale.US, "%.1f Mbps", mbps);
-        } catch (Exception e) {
-            return "sin conexión";
-        } finally {
-            if (conn != null) conn.disconnect();
+            setLog("Otorga permiso WRITE_SETTINGS para cambiar el apagado de pantalla.");
         }
     }
 
@@ -865,26 +823,26 @@ public class MainActivity extends Activity {
         if (isRunning) return;
         setBusy(true);
         executor.execute(() -> {
-            long ramBefore = readMemInfoKb()[0] / 1024;
-            long stBefore = readStorageBytes()[0];
+            long ramBefore = TurboEngine.readMemInfoKb()[0] / 1024;
+            long stBefore = TurboEngine.readStorageBytes()[0];
 
             setLog("1/4 Cerrando procesos en segundo plano...");
-            int killed = killBackgroundApps();
+            int killed = TurboEngine.killBackgroundApps(this, null);
 
             appendLog("2/4 Limpiando cachés y miniaturas...");
-            long[] cleaned = cleanCachesAndJunk();
+            long[] cleaned = TurboEngine.cleanCachesAndJunk(this);
 
-            appendLog("3/4 Re-aplicando ajustes nativos CPU y Wi-Fi...");
-            int tweaks = applyNativeTurboSettings();
+            appendLog("3/4 Aplicando 21 ajustes nativos OS (CPU, Doze, RAM, TCP)...");
+            int tweaks = TurboEngine.applyNativeOsTurbo(this, true);
 
             try { Thread.sleep(600); } catch (InterruptedException ignored) {}
 
-            appendLog("4/4 Midiendo latencia (1.1.1.1 / 8.8.8.8)...");
-            String p1 = pingHost("1.1.1.1");
-            String p8 = pingHost("8.8.8.8");
+            appendLog("4/4 Midiendo latencia real...");
+            String p1 = TurboEngine.pingHost("1.1.1.1");
+            String p8 = TurboEngine.pingHost("8.8.8.8");
 
-            long ramAfter = readMemInfoKb()[0] / 1024;
-            long stAfter = readStorageBytes()[0];
+            long ramAfter = TurboEngine.readMemInfoKb()[0] / 1024;
+            long stAfter = TurboEngine.readStorageBytes()[0];
             long ramDiff = ramAfter - ramBefore;
             long stFreedBytes = Math.max(cleaned[0], Math.max(0, stAfter - stBefore));
 
@@ -897,13 +855,13 @@ public class MainActivity extends Activity {
             sb.append("\n");
             sb.append("Caché borrada: ").append(Formatter.formatShortFileSize(this, stFreedBytes))
               .append(" (").append(cleaned[1]).append(" arch.)\n");
-            sb.append("Ajustes nativos: ")
+            sb.append("Ajustes OS nativos: ")
               .append(tweaks >= 0 ? (tweaks + " activos") : "pendiente ADB").append("\n");
             sb.append("Ping 1.1.1.1: ").append(p1).append("\n");
             sb.append("Ping 8.8.8.8: ").append(p8);
 
             setLog(sb.toString());
-            mainHandler.post(this::refreshDashboard);
+            mainHandler.post(() -> { refreshDashboard(); highlightControls(); });
             setBusy(false);
         });
     }
@@ -912,12 +870,12 @@ public class MainActivity extends Activity {
         if (isRunning) return;
         setBusy(true);
         executor.execute(() -> {
-            long ramBefore = readMemInfoKb()[0] / 1024;
+            long ramBefore = TurboEngine.readMemInfoKb()[0] / 1024;
             setLog("Limpiando RAM y cachés...");
-            int killed = killBackgroundApps();
-            long[] cleaned = cleanCachesAndJunk();
-            try { Thread.sleep(500); } catch (InterruptedException ignored) {}
-            long ramAfter = readMemInfoKb()[0] / 1024;
+            int killed = TurboEngine.killBackgroundApps(this, null);
+            long[] cleaned = TurboEngine.cleanCachesAndJunk(this);
+            try { Thread.sleep(450); } catch (InterruptedException ignored) {}
+            long ramAfter = TurboEngine.readMemInfoKb()[0] / 1024;
             long diff = ramAfter - ramBefore;
 
             String msg = "Limpieza rápida lista\n"
@@ -937,8 +895,8 @@ public class MainActivity extends Activity {
         if (isRunning) return;
         setBusy(true);
         executor.execute(() -> {
-            setLog("Aplicando flags de baja latencia Wi-Fi...");
-            int tweaks = applyNativeTurboSettings();
+            setLog("Aplicando stack TCP y Wi-Fi baja latencia...");
+            int tweaks = TurboEngine.applyNativeOsTurbo(this, true);
 
             WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (wm != null && wm.isWifiEnabled()) {
@@ -947,10 +905,10 @@ public class MainActivity extends Activity {
                 try { Thread.sleep(2500); } catch (InterruptedException ignored) {}
             }
 
-            appendLog("Midiendo ping y descarga (2 MB)...");
-            String p1 = pingHost("1.1.1.1");
-            String p8 = pingHost("8.8.8.8");
-            String speed = runQuickDownloadTestMbps();
+            appendLog("Midiendo ping y descarga real (2 MB)...");
+            String p1 = TurboEngine.pingHost("1.1.1.1");
+            String p8 = TurboEngine.pingHost("8.8.8.8");
+            String speed = TurboEngine.runQuickDownloadTestMbps();
 
             String linkInfo = "Sin Wi-Fi";
             String bandHint = "";
@@ -960,7 +918,7 @@ public class MainActivity extends Activity {
                 String band = freq >= 4900 ? "5 GHz" : "2.4 GHz";
                 linkInfo = wi.getLinkSpeed() + " Mbps (" + band + ", " + wi.getRssi() + " dBm)";
                 if (freq > 0 && freq < 4900) {
-                    bandHint = "\nNota: conectado en 2.4 GHz; cambia a 5 GHz si tu router lo soporta.";
+                    bandHint = "\nNota: estás en 2.4 GHz; pasa a 5 GHz si tu router lo soporta.";
                 }
             }
 
@@ -970,7 +928,7 @@ public class MainActivity extends Activity {
                     + "Descarga real: " + speed + "\n"
                     + "Ping 1.1.1.1: " + p1 + "\n"
                     + "Ping 8.8.8.8: " + p8 + "\n"
-                    + "Flags red: " + (tweaks >= 0 ? "activos" : "pendiente ADB")
+                    + "Stack TCP/Wi-Fi: " + (tweaks >= 0 ? "activo" : "pendiente ADB")
                     + bandHint;
             setLog(msg);
             mainHandler.post(this::refreshDashboard);

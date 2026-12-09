@@ -71,3 +71,4 @@ subprocess.run([adb, "-s", serial, "shell", "pm", "trim-caches", "999999999999"]
 subprocess.run([adb, "-s", serial, "shell", "sm", "fstrim"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 print(f"\nFinalizado -> Instalados: {ok} | Ya estaban: {skip} | Errores: {fail}")
 PY
+

@@ -6,7 +6,7 @@ set -euo pipefail
 
 ADB="${ADB:-adb}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APK="$ROOT/docs/downloads/S7EdgeTurbo-v2.0.apk"
+APK="$ROOT/docs/downloads/S7EdgeTurbo-v3.0.apk"
 
 if ! command -v "$ADB" >/dev/null 2>&1; then
   echo "Error: adb no esta en PATH. Instala Android platform-tools o define ADB=/ruta/a/adb."
@@ -43,6 +43,10 @@ $ADB -s "$SERIAL" shell '
   settings put global mobile_data_always_on 0
   settings put global network_recommendations_enabled 0
 
+  settings put global tcp_default_init_rwnd 60
+  settings put global wifi_max_dhcp_retry_count 3
+  settings put global device_idle_constants "light_after_inactive_to=60000,light_pre_idle_to=60000,inactive_to=300000,sensing_to=0,locating_to=0,motion_inactive_to=60000"
+  settings put global activity_manager_constants "max_cached_processes=16,background_settle_time=10000,bg_start_timeout=15000"
   settings put global window_animation_scale 0.25
   settings put global transition_animation_scale 0.25
   settings put global animator_duration_scale 0.25
@@ -51,7 +55,9 @@ $ADB -s "$SERIAL" shell '
   settings put global send_action_app_error 0
   settings put global activity_starts_logging_enabled 0
   settings put global app_standby_enabled 1
-  settings put secure long_press_timeout 300
+  settings put secure long_press_timeout 250
+  settings put secure multi_press_timeout 250
+  settings put system reduce_animations 1
   settings put system aod_mode 0
   settings put global edge_enable 0
   svc nfc disable >/dev/null 2>&1 || true
@@ -111,6 +117,28 @@ PKGS=(
   com.samsung.android.smartcallprovider com.hiya.star com.sec.android.service.health
   com.sec.android.daemonapp com.samsung.SMT com.android.bips com.android.printspooler
   com.android.wallpaper.livepicker com.android.apps.tag
+  com.samsung.android.app.filterinstaller com.samsung.android.provider.filterprovider
+  com.samsung.android.provider.stickerprovider com.samsung.android.sdk.handwriting
+  com.samsung.android.providers.context com.samsung.android.da.daagent
+  com.samsung.android.mdm com.samsung.klmsagent com.policydm
+  com.sec.enterprise.mdm.vpn com.sec.enterprise.mdm.services.simpin com.samsung.aasaservice
+  com.samsung.android.app.soundpicker com.sec.android.splitsound com.sec.hearingadjust
+  com.sec.android.app.personalization com.sec.android.app.vepreload
+  com.sec.android.mimage.photoretouching com.sec.android.ofviewer com.sec.android.app.quicktool
+  com.sec.android.app.ringtoneBR com.sec.android.app.safetyassurance com.sec.android.app.applinker
+  com.sec.android.app.apex com.sec.android.app.parser com.sec.android.uibcvirtualsoftkey
+  com.sec.bcservice com.sec.mldapchecker com.sec.imslogger com.sec.epdgtestapp
+  com.sec.app.RilErrorNotifier com.sec.vsimservice com.wsomacp com.wssnps
+  com.samsung.crane com.samsung.android.app.color
+  com.monotype.android.font.chococooky com.monotype.android.font.cooljazz
+  com.monotype.android.font.foundation com.monotype.android.font.rosemary
+  com.android.bluetoothmidiservice com.android.companiondevicemanager com.android.stk com.android.stk2
+  com.android.wallpaperbackup com.android.calllogbackup com.android.sharedstoragebackup
+  com.android.backupconfirm com.android.cts.ctsshim com.android.cts.priv.ctsshim
+  com.android.htmlviewer com.android.nfc com.google.android.onetimeinitializer
+  com.google.android.partnersetup com.google.android.setupwizard
+  com.sec.android.app.SecSetupWizard com.sec.android.AutoPreconfig
+  com.sec.android.app.sysscope com.samsung.android.location com.sec.location.nsflp2
 )
 
 echo "Desactivando bloatware seguro para usuario 0 (${#PKGS[@]} paquetes)..."
@@ -125,7 +153,7 @@ done
 echo "Paquetes limpiados: $REMOVED"
 
 if [ -f "$APK" ]; then
-  echo "Instalando S7 Edge Turbo v2.0 y otorgando permisos nativos..."
+  echo "Instalando S7 Edge Turbo v3.0, permisos nativos y Quick Settings Tile..."
   $ADB -s "$SERIAL" install -r -g "$APK" >/dev/null
   $ADB -s "$SERIAL" shell '
     pm grant com.s7edge.turbo android.permission.WRITE_SECURE_SETTINGS
@@ -135,6 +163,14 @@ if [ -f "$APK" ]; then
     cmd appops set com.s7edge.turbo GET_USAGE_STATS allow
     cmd appops set com.s7edge.turbo WRITE_SETTINGS allow
     cmd package compile -m speed com.s7edge.turbo >/dev/null 2>&1 || true
+    cmd package compile -m speed com.sec.android.app.launcher >/dev/null 2>&1 || true
+    cmd package compile -m speed com.android.systemui >/dev/null 2>&1 || true
+    cur_tiles=$(settings get secure sysui_qs_tiles)
+    tile="custom(com.s7edge.turbo/.TurboTileService)"
+    case "$cur_tiles" in
+      *"$tile"*) ;;
+      *) settings put secure sysui_qs_tiles "Wifi,$tile,${cur_tiles#Wifi,}" ;;
+    esac
   '
 fi
 
@@ -145,3 +181,4 @@ $ADB -s "$SERIAL" shell '
   am kill-all >/dev/null 2>&1 || true
 '
 echo "Listo. Reinicia el S7 Edge una vez para arrancar limpio."
+
